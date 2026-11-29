@@ -1,6 +1,232 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   RÉGLAGES DU SITE : modifie ces valeurs, tout le site suit.
+   ============================================================================ */
+:root {
+  /* Le rouge du site (sections, boutons, flèches, compte à rebours, carte…) */
+  --rouge: #c8102e;
+  /* Couleur des liens de la barre de navigation au survol */
+  --gris-survol: #b0b0b0;
+
+  /* Police des titres (chargée dans app/[lang]/layout.tsx avec next/font) */
+  --police-titres: var(--font-barlow), "Arial Narrow", sans-serif;
+
+  /* Barre de navigation : panneaux des menus déroulants et menu burger */
+  --gris-menu: #2a2a2a;
+
+  /* Motif « veines du bois » des sections à fond blanc : public/images/motif-bois.svg.
+     Couleur et opacité des lignes réglables ici. */
+  --couleur-motif: #e6e6e6;
+  --opacite-motif: 0.6;
+  /* Taille d'une répétition du motif (les lignes font environ 1 px à cette taille) */
+  --taille-motif: 640px;
+
+  /* Section rouge « Pourquoi Endurance Valais ? » : dégradé rouge → orange
+     + motif de courbes de niveau en blanc. */
+  --degrade-rouge-debut: #ff0801; /* en haut */
+  --degrade-rouge-fin: #ff741d; /* en bas */
+  --motif-rouge: url("/images/motif-courbes-blanc.webp");
+  /* Opacité du motif blanc sur le rouge (léger = 0.10 à 0.20) */
+  --opacite-motif-rouge: 0.14;
+  --taille-motif-rouge: 1100px;
+}
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Classes Tailwind basées sur les réglages ci-dessus : bg-rouge, text-rouge, border-rouge… */
+  --color-rouge: var(--rouge);
+  --color-rouge-fonce: color-mix(in srgb, var(--rouge) 80%, black);
+  --color-rouge-clair: color-mix(in srgb, var(--rouge) 7%, white);
+  --color-gris-survol: var(--gris-survol);
+  --color-gris-menu: var(--gris-menu);
+  --font-titres: var(--police-titres);
+}
+
+@theme {
+  /* Apparition en fondu (texte du carrousel de l'accueil) */
+  --animate-fade-in: fade-in 0.8s ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ============================================================================
+   STYLES PARTAGÉS (mêmes espacements, titres, arrondis et boutons partout)
+   ============================================================================ */
+
+/* Espacement vertical des sections de la page d'accueil */
+@utility section-y {
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+}
+
+/* Titres de section de la page d'accueil : grande taille (police et graisse : voir « Titres » plus bas) */
+@utility titre-section {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Boutons : forme commune + variantes de couleur */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+  &:hover {
+    transform: translateY(-1px);
+  }
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+/* Plein rouge */
+@utility btn-rouge {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+  color: white;
+  &:hover {
+    background-color: var(--color-rouge-fonce);
+    border-color: var(--color-rouge-fonce);
+  }
+}
+/* Plein noir (devient rouge au survol) */
+@utility btn-noir {
+  background-color: black;
+  border-color: black;
+  color: white;
+  &:hover {
+    background-color: var(--rouge);
+    border-color: var(--rouge);
+  }
+}
+/* Plein blanc, texte rouge (sur fond rouge) */
+@utility btn-blanc {
+  background-color: white;
+  border-color: white;
+  color: var(--rouge);
+  &:hover {
+    background-color: rgb(255 255 255 / 0.88);
+  }
+}
+/* Contour blanc (sur fond rouge ou sombre) */
+@utility btn-contour-blanc {
+  border-color: white;
+  color: white;
+  &:hover {
+    background-color: white;
+    color: var(--rouge);
+  }
+}
+/* Contour noir (sur fond clair) */
+@utility btn-contour-noir {
+  border-color: black;
+  color: black;
+  &:hover {
+    background-color: black;
+    color: white;
+  }
+}
+
+/* Motif d'arrière-plan : ajouter la classe `motif` à une section à fond blanc ou gris clair.
+   Il se place DERRIÈRE le contenu (texte, photos, vidéos) et ne capte pas les clics. */
+@utility motif {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Le SVG sert de « pochoir » : la couleur des lignes vient de --couleur-motif */
+    background-color: var(--couleur-motif);
+    -webkit-mask-image: url("/images/motif-bois.svg");
+    mask-image: url("/images/motif-bois.svg");
+    -webkit-mask-size: var(--taille-motif);
+    mask-size: var(--taille-motif);
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    opacity: var(--opacite-motif);
+    pointer-events: none;
+  }
+}
+
+/* Grande zone rouge : dégradé + motif blanc léger (ajouter la classe `fond-rouge`).
+   L'élément doit être positionné (relative, sticky, absolute…). Le motif reste
+   derrière le contenu et ne capte pas les clics. */
+@utility fond-rouge {
+  isolation: isolate;
+  color: white;
+  background-image: linear-gradient(180deg, var(--degrade-rouge-debut), var(--degrade-rouge-fin));
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--motif-rouge);
+    background-size: var(--taille-motif-rouge);
+    background-repeat: repeat;
+    opacity: var(--opacite-motif-rouge);
+    pointer-events: none;
+  }
+}
+
+/* Titres : police d'affichage (--police-titres), gras épais, majuscules.
+   Uniquement dans le contenu des pages : la barre de navigation et le pied de page
+   gardent leur style. Les classes de taille (text-3xl…) restent utilisables. */
+@layer base {
+  main :is(h1, h2, h3) {
+    font-family: var(--police-titres);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.05;
+  }
+}
+
+/* Apparition douce des sections au défilement (voir components/Reveal.tsx) */
+[data-reveal] {
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Réduction des animations : pas de mouvement ni de fondu */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
 }

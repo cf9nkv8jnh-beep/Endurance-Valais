@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "description": "{site}: das Netzwerk der Walliser Ausdauerläufe. Treue belohnen, lokale Läufe stärken."
+  },
+  "nav": {
+    "mainNav": "Hauptnavigation",
+    "mobileNav": "Mobile Navigation",
+    "homeLink": "{site}, Startseite",
+    "home": "Startseite",
+    "courses": "Läufe",
+    "allCourses": "Alle Läufe",
+    "seeAllCourses": "Alle Läufe ansehen",
+    "byType": "Läufe nach Typ",
+    "byLocation": "Läufe nach Ort",
+    "volunteers": "Freiwillige",
+    "about": "Über uns",
+    "ourValues": "Unsere Werte",
+    "contact": "Kontakt",
+    "partners": "Partner",
+    "instagram": "Instagram (neuer Tab)",
+    "language": "Sprache",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schliessen",
+    "loyalty": "Treueprogramm",
+    "information": "Informationen",
+    "account": "Mein Konto"
+  },
+  "categories": {
+    "decouverte": "0-20 km · Einsteiger",
+    "trail": "20-50 km · Trail",
+    "longue-distance": "50-100 km · Langdistanz",
+    "ultra": "100 km und mehr",
+    "backyard": "Backyard"
+  },
+  "hero": {
+    "tagline1": "Treue belohnen.",
+    "tagline2": "Lokale Läufe stärken.",
+    "slides": "Läufe im Fokus",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "goTo": "Anzeigen: {name}"
+  },
+  "countdown": {
+    "label": "Nächster Lauf",
+    "days": "Tage",
+    "hours": "Stunden",
+    "minutes": "Minuten",
+    "seconds": "Sekunden",
+    "none": "Die Daten der nächsten Läufe werden bald bekannt gegeben."
+  },
+  "home": {
+    "coursesTitle": "Unsere Läufe",
+    "coursesIntro": "Entdecke die Veranstaltungen des Netzwerks {site}.",
+    "seeAllCourses": "Alle Läufe ansehen"
+  },
+  "course": {
+    "details": "Details zum Lauf ansehen",
+    "past": "Vergangene Ausgabe",
+    "dateTbc": "Datum folgt",
+    "routes": "Strecken:",
+    "loops": "Runden von {km}",
+    "moreInfoSoon": "Weitere Informationen zu diesem Lauf folgen bald.",
+    "backToAll": "← Alle Läufe",
+    "statusOpen": "Anmeldung offen",
+    "statusClosed": "Anmeldung geschlossen"
+  },
+  "carousel": {
+    "label": "Unsere Läufe",
+    "previous": "Vorheriger Lauf",
+    "next": "Nächster Lauf",
+    "goTo": "Gehe zu: {name}"
+  },
+  "coursesPage": {
+    "title": "Alle Läufe",
+    "intro": "Alle Läufe von {site} auf der Walliser Karte.",
+    "filters": "Läufe filtern",
+    "all": "Alle",
+    "countOne": "{n} Lauf",
+    "countOther": "{n} Läufe",
+    "empty": "Derzeit entspricht kein Lauf diesem Filter.",
+    "loading": "Läufe werden geladen…"
+  },
+  "about": {
+    "title": "Über uns",
+    "storyTitle": "Wie das Projekt entstand",
+    "story": [
+      "{site} entstand aus einer einfachen Feststellung: Die lokalen Walliser Läufe haben es neben grossen internationalen Serien wie dem UTMB immer schwerer.",
+      "Wir sind nicht gegen diese Serien. Wir möchten sie ergänzen und eine Alternative bieten, indem wir den treuesten Läuferinnen und Läufern unserer lokalen Rennen Vorteile anbieten."
+    ],
+    "valuesTitle": "Unsere Werte",
+    "values": {
+      "local": {
+        "title": "Unterstützung lokaler Läufe",
+        "text": "Den Veranstaltern und Vereinen des Wallis Sichtbarkeit geben."
+      },
+      "complement": {
+        "title": "Ergänzung",
+        "text": "Eine Alternative zu den grossen Serien, kein Gegensatz."
+      },
+      "loyalty": {
+        "title": "Treue",
+        "text": "Läuferinnen und Läufer belohnen, die regelmässig teilnehmen."
+      },
+      "mountain": {
+        "title": "Leidenschaft für die Berge",
+        "text": "Die Natur und den geselligen Geist des Trailrunnings respektieren."
+      }
+    }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "Eine Frage, eine Idee oder Lust mitzumachen? Schreib uns.",
+    "name": "Name",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "send": "Senden",
+    "sendNote": "Die Schaltfläche öffnet dein E-Mail-Programm mit deiner bereits ausgefüllten Nachricht.",
+    "subject": "Nachricht von {name} über die Website",
+    "directly": "Oder schreib uns direkt:"
+  },
+  "pages": {
+    "back": "← Zurück zur Startseite",
+    "volunteers": {
+      "title": "Freiwillige",
+      "text": "Informationen für Freiwillige folgen bald."
+    },
+    "join": {
+      "title": "Der Bewegung beitreten",
+      "text": "Das Beitrittsformular für Gründungsmitglieder folgt bald."
+    }
+  },
+  "footer": {
+    "tagline": "Treue belohnen. Lokale Läufe stärken.",
+    "linksLabel": "Links in der Fusszeile",
+    "navigation": "Navigation",
+    "follow": "Folge uns",
+    "join": "Der Bewegung beitreten"
+  },
+  "partnersPage": {
+    "title": "Partner",
+    "partnersTitle": "Unsere Partner",
+    "partnersIntro": "Die Vereine und Veranstalter, die die Läufe unseres Katalogs möglich machen.",
+    "seeCourse": "Zum Lauf",
+    "sponsorsTitle": "Unsere Sponsoren",
+    "sponsorsText": "Werde Sponsor unserer lokalen Läufe.",
+    "becomePartner": "Partner werden"
+  },
+  "loyalty": {
+    "title": "Treueprogramm",
+    "intro": "Das Treueprogramm belohnt alle, die regelmässig an den lokalen Läufen im Wallis teilnehmen. Es ergänzt grosse Serien wie den UTMB und steht nicht im Gegensatz zu ihnen: Lauf, wo du willst – und werde belohnt, wenn du bei uns läufst.",
+    "provisional": "Programm in Vorbereitung: Die angegebenen Werte können sich noch ändern.",
+    "pointsTitle": "So sammelst du Punkte",
+    "perFinish": "Pro beendetem Lauf, je nach Streckenlänge",
+    "pointsUnit": "Punkte",
+    "plusPoints": "+{n} Punkte",
+    "volunteer": {
+      "title": "Freiwilligenarbeit",
+      "text": "Für jeden Lauf, bei dem du als Freiwillige:r hilfst."
+    },
+    "discovery": {
+      "title": "Entdeckerbonus",
+      "text": "Jedes Mal, wenn du einen Lauf beendest, den du noch nie gemacht hast."
+    },
+    "levelsTitle": "Die Stufen",
+    "fromPoints": "Ab {n} Punkten",
+    "levels": {
+      "decouvreur": {
+        "name": "Entdecker",
+        "text": "Dein Abenteuer beginnt: Jeder beendete Lauf bringt dich der nächsten Stufe näher."
+      },
+      "fidele": {
+        "name": "Stammläufer",
+        "text": "Du hältst die lokalen Läufe am Leben, Saison für Saison."
+      },
+      "legende": {
+        "name": "Walliser Legende",
+        "text": "Du bist eine Säule der Walliser Trails."
+      }
+    },
+    "earlyTitle": "Früherer Zugang zu den Anmeldungen",
+    "earlyIntro": "Je höher deine Stufe, desto früher kannst du dich für die Läufe anmelden – noch vor der öffentlichen Öffnung.",
+    "earlyDays": "{n} Tage vor der öffentlichen Öffnung",
+    "earlyHours": "{n} Stunden vor der öffentlichen Öffnung",
+    "earlyNone": "Bei der regulären Öffnung",
+    "perks": {
+      "level": "Stufe",
+      "early": "Anmeldung",
+      "reducedPrice": "Vergünstigte Startnummern",
+      "statusOnBib": "Status auf der Startnummer"
+    },
+    "yes": "Ja",
+    "no": "Nein",
+    "challengeTitle": "Walliser Challenge",
+    "challengeBadge": "Drei Täler",
+    "challengeText": "Beende {n} Läufe in {n} verschiedenen Gemeinden in derselben Saison und erhalte den Titel «Drei Täler». Ein digitaler Titel, ganz ohne Kosten.",
+    "cta": "Läufe ansehen"
+  },
+  "why": {
+    "title": "Warum {site}?",
+    "cta": "Mehr erfahren",
+    "items": {
+      "localRaces": {
+        "title": "Die kleinen lokalen Läufe",
+        "alt": "Läufer auf einer kleinen Landstrasse"
+      },
+      "fun": {
+        "title": "Spass vor der Zeit",
+        "alt": "Zwei Läufer im Gespräch bei Sonnenuntergang"
+      },
+      "community": {
+        "title": "Die Gemeinschaft",
+        "alt": "Gruppe von Freunden Arm in Arm im Abendlicht"
+      },
+      "bibs": {
+        "title": "Erschwingliche Startnummern",
+        "alt": "Läuferfeld mit Startnummern bei einem Stadtlauf"
+      }
+    }
+  },
+  "accountCta": {
+    "title": "Erstelle dein Konto",
+    "text": "Sammle Punkte, sichere dir frühen Zugang und verfolge deine Läufe.",
+    "signUp": "Konto erstellen",
+    "signIn": "Anmelden",
+    "imageAlt": "Bergtal zwischen verschneiten Gipfeln und Wäldern"
+  },
+  "account": {
+    "title": "Mein Konto",
+    "tabSignIn": "Anmelden",
+    "tabSignUp": "Konto erstellen",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "forgot": "Passwort vergessen?",
+    "signInButton": "Anmelden",
+    "signUpButton": "Mein Konto erstellen",
+    "terms": "Ich akzeptiere die Nutzungsbedingungen",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "required": "Dieses Feld ist erforderlich.",
+    "invalidEmail": "Ungültige E-Mail-Adresse.",
+    "mismatch": "Die Passwörter stimmen nicht überein.",
+    "termsRequired": "Bitte akzeptiere die Nutzungsbedingungen.",
+    "comingSoon": "Die Anmeldung ist bald verfügbar."
+  }
+}

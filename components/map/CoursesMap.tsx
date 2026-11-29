@@ -16,7 +16,7 @@ const VALAIS_BOUNDS: L.LatLngBoundsExpression = [
 const pin = (past: boolean) =>
   L.divIcon({
     className: "",
-    html: `<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${past ? "#71717a" : "#dc2626"};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>`,
+    html: `<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${past ? "#71717a" : "var(--rouge)"};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>`,
     iconSize: [22, 22],
     iconAnchor: [11, 22],
     popupAnchor: [0, -22],
@@ -25,11 +25,11 @@ const pin = (past: boolean) =>
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
-const popupHtml = (c: CourseSummary) => `
+const popupHtml = (c: CourseSummary, detailsLabel: string) => `
   <p style="margin:0;font-size:14px;font-weight:600">${escapeHtml(c.name)}</p>
   <p style="margin:4px 0 0;font-size:12px;color:#4b5563">${escapeHtml(c.dateLabel)} · ${escapeHtml(c.place)}</p>
-  <a href="/courses/${c.slug}" data-internal style="display:inline-block;margin-top:8px;font-size:12px;font-weight:700;text-transform:uppercase;color:#dc2626">
-    Voir les détails de la course →
+  <a href="${c.href}" data-internal style="display:inline-block;margin-top:8px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--rouge)">
+    ${escapeHtml(detailsLabel)} →
   </a>`;
 
 /**
@@ -37,7 +37,13 @@ const popupHtml = (c: CourseSummary) => `
  * et détruite au démontage, ce qui fonctionne avec le double montage de React
  * en développement et avec les pages gardées en mémoire par Next.
  */
-export default function CoursesMap({ courses }: { courses: CourseSummary[] }) {
+export default function CoursesMap({
+  courses,
+  detailsLabel,
+}: {
+  courses: CourseSummary[];
+  detailsLabel: string;
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
@@ -65,7 +71,7 @@ export default function CoursesMap({ courses }: { courses: CourseSummary[] }) {
 
     for (const c of courses) {
       L.marker(c.coords, { icon: pin(c.past), title: c.name, alt: c.name })
-        .bindPopup(popupHtml(c))
+        .bindPopup(popupHtml(c, detailsLabel))
         .addTo(map);
     }
 
@@ -77,7 +83,7 @@ export default function CoursesMap({ courses }: { courses: CourseSummary[] }) {
       observer.disconnect();
       map.remove();
     };
-  }, [courses]);
+  }, [courses, detailsLabel]);
 
   // Les liens des bulles naviguent sans recharger la page
   const onClick = (e: React.MouseEvent) => {

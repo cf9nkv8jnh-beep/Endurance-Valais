@@ -6,8 +6,15 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    remotePatterns: [new URL("https://images.unsplash.com/**")],
+  async redirects() {
+    return [
+      // L'ancienne page « Nos sponsors » est maintenant une section de la page Partenaires
+      {
+        source: "/:lang(fr|de|en)/sponsors",
+        destination: "/:lang/partenaires#sponsors",
+        permanent: false,
+      },
+    ];
   },
   turbopack: {
     rules: {

@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "description": "{site}: the network of endurance races in Valais. Rewarding loyalty, strengthening local races."
+  },
+  "nav": {
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "homeLink": "{site}, home",
+    "home": "Home",
+    "courses": "Races",
+    "allCourses": "All races",
+    "seeAllCourses": "View all races",
+    "byType": "Races by type",
+    "byLocation": "Races by location",
+    "volunteers": "Volunteers",
+    "about": "About",
+    "ourValues": "Our values",
+    "contact": "Contact",
+    "partners": "Partners",
+    "instagram": "Instagram (new tab)",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "loyalty": "Loyalty programme",
+    "information": "Information",
+    "account": "My account"
+  },
+  "categories": {
+    "decouverte": "0-20 km · Discovery",
+    "trail": "20-50 km · Trail",
+    "longue-distance": "50-100 km · Long distance",
+    "ultra": "100 km and more",
+    "backyard": "Backyard"
+  },
+  "hero": {
+    "tagline1": "Rewarding loyalty.",
+    "tagline2": "Strengthening local races.",
+    "slides": "Featured races",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "goTo": "Show: {name}"
+  },
+  "countdown": {
+    "label": "Next race",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "none": "Dates for the next races will be announced soon."
+  },
+  "home": {
+    "coursesTitle": "Our races",
+    "coursesIntro": "Discover the events of the {site} network.",
+    "seeAllCourses": "View all races"
+  },
+  "course": {
+    "details": "View race details",
+    "past": "Past edition",
+    "dateTbc": "Date to be confirmed",
+    "routes": "Routes:",
+    "loops": "Loops of {km}",
+    "moreInfoSoon": "More information about this race coming soon.",
+    "backToAll": "← All races",
+    "statusOpen": "Registration open",
+    "statusClosed": "Registration closed"
+  },
+  "carousel": {
+    "label": "Our races",
+    "previous": "Previous race",
+    "next": "Next race",
+    "goTo": "Go to: {name}"
+  },
+  "coursesPage": {
+    "title": "All races",
+    "intro": "Find all {site} races on the map of Valais.",
+    "filters": "Filter races",
+    "all": "All",
+    "countOne": "{n} race",
+    "countOther": "{n} races",
+    "empty": "No race matches this filter at the moment.",
+    "loading": "Loading races…"
+  },
+  "about": {
+    "title": "About",
+    "storyTitle": "How the project started",
+    "story": [
+      "{site} was born from a simple observation: local races in Valais are finding it harder and harder to exist alongside major international circuits such as UTMB.",
+      "We are not against these circuits. We want to complement them and offer an alternative, by giving perks to the most loyal runners of our local races."
+    ],
+    "valuesTitle": "Our values",
+    "values": {
+      "local": {
+        "title": "Supporting local races",
+        "text": "Giving visibility to the organisers and clubs of Valais."
+      },
+      "complement": {
+        "title": "Complementarity",
+        "text": "An alternative to the major circuits, not an opposition."
+      },
+      "loyalty": {
+        "title": "Loyalty",
+        "text": "Rewarding runners who take part regularly."
+      },
+      "mountain": {
+        "title": "Passion for the mountains",
+        "text": "Respecting nature and the friendly spirit of trail running."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "A question, an idea or keen to join us? Write to us.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sendNote": "The button opens your email app with your message already filled in.",
+    "subject": "Message from {name} via the website",
+    "directly": "Or write to us directly:"
+  },
+  "pages": {
+    "back": "← Back to home",
+    "volunteers": {
+      "title": "Volunteers",
+      "text": "Information on volunteering is coming soon."
+    },
+    "join": {
+      "title": "Join the movement",
+      "text": "The founding member sign-up form is coming soon."
+    }
+  },
+  "footer": {
+    "tagline": "Rewarding loyalty. Strengthening local races.",
+    "linksLabel": "Footer links",
+    "navigation": "Navigation",
+    "follow": "Follow us",
+    "join": "Join the movement"
+  },
+  "partnersPage": {
+    "title": "Partners",
+    "partnersTitle": "Our partners",
+    "partnersIntro": "The clubs and organisers who bring the races in our catalogue to life.",
+    "seeCourse": "View the race",
+    "sponsorsTitle": "Our sponsors",
+    "sponsorsText": "Become a sponsor of our local races.",
+    "becomePartner": "Become a partner"
+  },
+  "loyalty": {
+    "title": "Loyalty programme",
+    "intro": "The loyalty programme rewards those who regularly run the local races of Valais. It complements the major circuits such as UTMB rather than competing with them: run wherever you like, and get rewarded when you run with us.",
+    "provisional": "Programme in preparation: the values shown may still change.",
+    "pointsTitle": "How to earn points",
+    "perFinish": "Per race finished, depending on the route distance",
+    "pointsUnit": "points",
+    "plusPoints": "+{n} points",
+    "volunteer": {
+      "title": "Volunteering",
+      "text": "For every race where you volunteer."
+    },
+    "discovery": {
+      "title": "Discovery bonus",
+      "text": "Every time you finish a race you have never done before."
+    },
+    "levelsTitle": "The levels",
+    "fromPoints": "From {n} points",
+    "levels": {
+      "decouvreur": {
+        "name": "Explorer",
+        "text": "Your adventure begins: every race you finish brings you closer to the next level."
+      },
+      "fidele": {
+        "name": "Loyal",
+        "text": "You keep local races alive, season after season."
+      },
+      "legende": {
+        "name": "Valais Legend",
+        "text": "You are a pillar of trail running in Valais."
+      }
+    },
+    "earlyTitle": "Early access to registration",
+    "earlyIntro": "The higher your level, the earlier you can register for races, before registration opens to the public.",
+    "earlyDays": "{n} days before public opening",
+    "earlyHours": "{n} hours before public opening",
+    "earlyNone": "At regular opening",
+    "perks": {
+      "level": "Level",
+      "early": "Registration",
+      "reducedPrice": "Reduced-price bibs",
+      "statusOnBib": "Status on your bib"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "challengeTitle": "Valais Challenge",
+    "challengeBadge": "Three Valleys",
+    "challengeText": "Finish {n} races in {n} different municipalities in the same season to earn the “Three Valleys” title. A digital title, completely free.",
+    "cta": "View the races"
+  },
+  "why": {
+    "title": "Why {site}?",
+    "cta": "Learn more",
+    "items": {
+      "localRaces": {
+        "title": "Small local races",
+        "alt": "Runner on a small country road"
+      },
+      "fun": {
+        "title": "Fun before the clock",
+        "alt": "Two runners chatting at sunset"
+      },
+      "community": {
+        "title": "The community",
+        "alt": "Group of friends arm in arm at sunset"
+      },
+      "bibs": {
+        "title": "Affordable bibs",
+        "alt": "Pack of runners wearing bibs at a city race"
+      }
+    }
+  },
+  "accountCta": {
+    "title": "Create your account",
+    "text": "Earn points, unlock early access and keep track of your races.",
+    "signUp": "Create an account",
+    "signIn": "Sign in",
+    "imageAlt": "Mountain valley surrounded by snowy peaks and forests"
+  },
+  "account": {
+    "title": "My account",
+    "tabSignIn": "Sign in",
+    "tabSignUp": "Create an account",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "forgot": "Forgot your password?",
+    "signInButton": "Sign in",
+    "signUpButton": "Create my account",
+    "terms": "I accept the terms of use",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "required": "This field is required.",
+    "invalidEmail": "Invalid email address.",
+    "mismatch": "The passwords do not match.",
+    "termsRequired": "Please accept the terms of use.",
+    "comingSoon": "Sign-in will be available soon."
+  }
+}

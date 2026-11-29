@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "description": "{site} : le réseau des courses d'endurance valaisannes. Récompenser la fidélité, renforcer les courses locales."
+  },
+  "nav": {
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "homeLink": "{site}, accueil",
+    "home": "Accueil",
+    "courses": "Courses",
+    "allCourses": "Toutes les courses",
+    "seeAllCourses": "Voir toutes les courses",
+    "byType": "Courses par type",
+    "byLocation": "Courses par localisation",
+    "volunteers": "Bénévoles",
+    "about": "À propos",
+    "ourValues": "Nos valeurs",
+    "contact": "Contact",
+    "partners": "Partenaires",
+    "instagram": "Instagram (nouvel onglet)",
+    "language": "Langue",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "loyalty": "Programme fidélité",
+    "information": "Informations",
+    "account": "Mon compte"
+  },
+  "categories": {
+    "decouverte": "0-20 km · Découverte",
+    "trail": "20-50 km · Trail",
+    "longue-distance": "50-100 km · Longue distance",
+    "ultra": "100 km et plus",
+    "backyard": "Backyard"
+  },
+  "hero": {
+    "tagline1": "Récompenser la fidélité.",
+    "tagline2": "Renforcer les courses locales.",
+    "slides": "Courses à la une",
+    "previous": "Photo précédente",
+    "next": "Photo suivante",
+    "goTo": "Afficher : {name}"
+  },
+  "countdown": {
+    "label": "Prochaine course",
+    "days": "Jours",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "seconds": "Secondes",
+    "none": "Les dates des prochaines courses seront bientôt annoncées."
+  },
+  "home": {
+    "coursesTitle": "Nos courses",
+    "coursesIntro": "Découvrez les événements du réseau {site}.",
+    "seeAllCourses": "Voir toutes les courses"
+  },
+  "course": {
+    "details": "Voir les détails de la course",
+    "past": "Édition passée",
+    "dateTbc": "Date à confirmer",
+    "routes": "Parcours :",
+    "loops": "Boucles de {km}",
+    "moreInfoSoon": "Plus d'informations sur cette course bientôt.",
+    "backToAll": "← Toutes les courses",
+    "statusOpen": "Inscriptions ouvertes",
+    "statusClosed": "Inscriptions fermées"
+  },
+  "carousel": {
+    "label": "Nos courses",
+    "previous": "Course précédente",
+    "next": "Course suivante",
+    "goTo": "Aller à : {name}"
+  },
+  "coursesPage": {
+    "title": "Toutes les courses",
+    "intro": "Retrouvez toutes les courses {site} sur la carte du Valais.",
+    "filters": "Filtrer les courses",
+    "all": "Toutes",
+    "countOne": "{n} course",
+    "countOther": "{n} courses",
+    "empty": "Aucune course ne correspond à ce filtre pour le moment.",
+    "loading": "Chargement des courses…"
+  },
+  "about": {
+    "title": "À propos",
+    "storyTitle": "Comment est né le projet",
+    "story": [
+      "{site} est né d'un constat simple : les courses locales valaisannes ont de plus en plus de mal à exister face aux grands circuits internationaux comme l'UTMB.",
+      "Nous ne sommes pas contre ces circuits. Nous voulons être complémentaires et offrir une alternative, en proposant des avantages aux coureurs les plus fidèles des courses de chez nous."
+    ],
+    "valuesTitle": "Nos valeurs",
+    "values": {
+      "local": {
+        "title": "Soutien aux courses locales",
+        "text": "Donner de la visibilité aux organisateurs et aux clubs du Valais."
+      },
+      "complement": {
+        "title": "Complémentarité",
+        "text": "Une alternative aux grands circuits, pas une opposition."
+      },
+      "loyalty": {
+        "title": "Fidélité",
+        "text": "Récompenser les coureurs qui participent régulièrement."
+      },
+      "mountain": {
+        "title": "Passion de la montagne",
+        "text": "Respecter la nature et l'esprit convivial du trail."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Une question, une idée ou envie de nous rejoindre ? Écrivez-nous.",
+    "name": "Nom",
+    "email": "E-mail",
+    "message": "Message",
+    "send": "Envoyer",
+    "sendNote": "Le bouton ouvre votre messagerie avec votre message déjà rempli.",
+    "subject": "Message de {name} via le site",
+    "directly": "Ou écrivez-nous directement :"
+  },
+  "pages": {
+    "back": "← Retour à l'accueil",
+    "volunteers": {
+      "title": "Bénévoles",
+      "text": "Les informations pour devenir bénévole arrivent bientôt."
+    },
+    "join": {
+      "title": "Rejoindre le mouvement",
+      "text": "Le formulaire d'adhésion des membres fondateurs arrive bientôt."
+    }
+  },
+  "footer": {
+    "tagline": "Récompenser la fidélité. Renforcer les courses locales.",
+    "linksLabel": "Liens du pied de page",
+    "navigation": "Navigation",
+    "follow": "Nous suivre",
+    "join": "Rejoindre le mouvement"
+  },
+  "partnersPage": {
+    "title": "Partenaires",
+    "partnersTitle": "Nos partenaires",
+    "partnersIntro": "Les clubs et organisateurs qui font vivre les courses de notre catalogue.",
+    "seeCourse": "Voir la course",
+    "sponsorsTitle": "Nos sponsors",
+    "sponsorsText": "Devenez sponsor de nos courses locales.",
+    "becomePartner": "Devenir partenaire"
+  },
+  "loyalty": {
+    "title": "Programme fidélité",
+    "intro": "Le programme fidélité récompense celles et ceux qui courent régulièrement les courses locales du Valais. Il complète les grands circuits comme l'UTMB, il ne s'y oppose pas : courez où vous voulez, et soyez récompensé quand vous courez chez nous.",
+    "provisional": "Programme en préparation : les valeurs présentées peuvent encore évoluer.",
+    "pointsTitle": "Comment gagner des points",
+    "perFinish": "Par course terminée, selon la distance du parcours",
+    "pointsUnit": "points",
+    "plusPoints": "+{n} points",
+    "volunteer": {
+      "title": "Bénévolat",
+      "text": "Pour chaque course sur laquelle vous êtes bénévole."
+    },
+    "discovery": {
+      "title": "Bonus découverte",
+      "text": "Chaque fois que vous terminez une course que vous n'avez encore jamais faite."
+    },
+    "levelsTitle": "Les niveaux",
+    "fromPoints": "Dès {n} points",
+    "levels": {
+      "decouvreur": {
+        "name": "Découvreur",
+        "text": "Vous commencez l'aventure : chaque course terminée vous rapproche du niveau suivant."
+      },
+      "fidele": {
+        "name": "Fidèle",
+        "text": "Vous faites vivre les courses locales, saison après saison."
+      },
+      "legende": {
+        "name": "Légende du Valais",
+        "text": "Vous êtes un pilier des trails valaisans."
+      }
+    },
+    "earlyTitle": "Accès anticipé aux inscriptions",
+    "earlyIntro": "Plus votre niveau est élevé, plus vous pouvez vous inscrire tôt aux courses, avant l'ouverture au public.",
+    "earlyDays": "{n} jours avant l'ouverture au public",
+    "earlyHours": "{n} heures avant l'ouverture au public",
+    "earlyNone": "À l'ouverture normale",
+    "perks": {
+      "level": "Niveau",
+      "early": "Inscriptions",
+      "reducedPrice": "Dossards à prix réduit",
+      "statusOnBib": "Statut sur le dossard"
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "challengeTitle": "Défi Valais",
+    "challengeBadge": "Trois vallées",
+    "challengeText": "Terminez {n} courses dans {n} communes différentes au cours de la même saison et gagnez le titre « Trois vallées ». Un titre numérique, sans aucun paiement.",
+    "cta": "Voir les courses"
+  },
+  "why": {
+    "title": "Pourquoi {site} ?",
+    "cta": "En savoir plus",
+    "items": {
+      "localRaces": {
+        "title": "Les petites courses locales",
+        "alt": "Coureur sur une petite route de campagne"
+      },
+      "fun": {
+        "title": "Le plaisir avant le chrono",
+        "alt": "Deux coureurs qui discutent au coucher du soleil"
+      },
+      "community": {
+        "title": "La communauté",
+        "alt": "Groupe d’amis enlacés face au soleil couchant"
+      },
+      "bibs": {
+        "title": "Des dossards abordables",
+        "alt": "Peloton de coureurs avec leurs dossards lors d’une course en ville"
+      }
+    }
+  },
+  "accountCta": {
+    "title": "Crée ton compte",
+    "text": "Gagne des points, débloque des accès anticipés et suis tes courses.",
+    "signUp": "Créer un compte",
+    "signIn": "Se connecter",
+    "imageAlt": "Vallée de montagne entourée de sommets enneigés et de forêts"
+  },
+  "account": {
+    "title": "Mon compte",
+    "tabSignIn": "Se connecter",
+    "tabSignUp": "Créer un compte",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmation du mot de passe",
+    "forgot": "Mot de passe oublié ?",
+    "signInButton": "Se connecter",
+    "signUpButton": "Créer mon compte",
+    "terms": "J'accepte les conditions d'utilisation",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "required": "Ce champ est obligatoire.",
+    "invalidEmail": "Adresse e-mail invalide.",
+    "mismatch": "Les mots de passe ne correspondent pas.",
+    "termsRequired": "Merci d'accepter les conditions d'utilisation.",
+    "comingSoon": "La connexion sera bientôt disponible."
+  }
+}

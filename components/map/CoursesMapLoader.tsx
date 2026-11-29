@@ -9,10 +9,16 @@ const CoursesMap = dynamic(() => import("./CoursesMap"), {
   loading: () => <div className="h-full w-full animate-pulse bg-gray-100" />,
 });
 
-export default function CoursesMapLoader({ courses }: { courses: CourseSummary[] }) {
+export default function CoursesMapLoader({
+  courses,
+  detailsLabel,
+}: {
+  courses: CourseSummary[];
+  detailsLabel: string;
+}) {
   return (
-    <div className="relative z-0 h-[60vh] min-h-96 overflow-hidden rounded-md ring-1 ring-black/10">
-      <CoursesMap courses={courses} />
+    <div className="relative z-0 h-[60vh] min-h-96 overflow-hidden rounded-xl ring-1 ring-black/10">
+      <CoursesMap courses={courses} detailsLabel={detailsLabel} />
     </div>
   );
 }
