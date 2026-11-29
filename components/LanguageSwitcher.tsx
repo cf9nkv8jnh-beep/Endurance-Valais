@@ -60,7 +60,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
       </button>
 
       {open && (
-        <ul className="absolute right-0 top-full z-10 mt-2 w-40 overflow-hidden rounded-md bg-gris-menu py-1 shadow-lg">
+        <ul className="motif-sombre absolute right-0 top-full z-10 mt-2 w-40 overflow-hidden bg-gris-menu py-1 shadow-lg">
           {locales.map((l) => (
             <li key={l}>
               <button

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ImageReveal from "@/components/ImageReveal";
 import { categoryIds, locations } from "@/data/courses";
 import { SITE } from "@/data/site";
 import { locales, t } from "@/i18n/config";
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <Header lang={lang} nav={dict.nav} categories={categories} locations={locations} />
         <div className="flex-1">{children}</div>
         <Footer />
+        <ImageReveal />
       </body>
     </html>
   );

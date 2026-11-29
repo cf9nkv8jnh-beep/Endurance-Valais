@@ -91,8 +91,8 @@ async function FilteredCourses({ searchParams }: { searchParams: SearchParams })
         <p className="text-gray-600">{dict.coursesPage.empty}</p>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((course) => (
-            <CourseCard key={course.slug} course={course} labels={cardLabels} />
+          {list.map((course, i) => (
+            <CourseCard key={course.slug} course={course} labels={cardLabels} revealIndex={i} />
           ))}
         </div>
       )}

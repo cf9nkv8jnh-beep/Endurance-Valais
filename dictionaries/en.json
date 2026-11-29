@@ -33,12 +33,34 @@
     "backyard": "Backyard"
   },
   "hero": {
-    "tagline1": "Rewarding loyalty.",
-    "tagline2": "Strengthening local races.",
-    "slides": "Featured races",
-    "previous": "Previous photo",
-    "next": "Next photo",
-    "goTo": "Show: {name}"
+    "slides": "Featured",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "goTo": "Show: {name}",
+    "nextRace": {
+      "kicker": "Next race"
+    },
+    "about": {
+      "kicker": "About us",
+      "title": "Run local, together",
+      "button": "Discover the project"
+    },
+    "volunteer": {
+      "kicker": "Become a volunteer",
+      "title": "Live the race from the other side",
+      "button": "Count me in"
+    },
+    "find": {
+      "kicker": "Find your next race",
+      "title": "{n} races across Valais",
+      "button": "View all races"
+    },
+    "alt": {
+      "nextRace": "Runner on a mountain trail",
+      "about": "Group of friends hiking below rocky peaks",
+      "volunteer": "Volunteers preparing the aid station",
+      "find": "Hiker on a path in a mountain valley"
+    }
   },
   "countdown": {
     "label": "Next race",

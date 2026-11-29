@@ -3,9 +3,10 @@ import CourseCarousel from "@/components/CourseCarousel";
 import Reveal from "@/components/Reveal";
 import AccountCta from "@/components/home/AccountCta";
 import Countdown from "@/components/home/Countdown";
-import HeroCarousel from "@/components/home/HeroCarousel";
+import HeroCarousel, { type HeroSlide } from "@/components/home/HeroCarousel";
 import WhySection from "@/components/home/WhySection";
-import { courses, hardestCourses, sortCourses, toSummary, type Course } from "@/data/courses";
+import { courses, featuredCourse, sortCourses, toSummary, type Course } from "@/data/courses";
+import { HERO_SLIDES, type HeroSlideId } from "@/data/hero";
 import { PATHS, SITE } from "@/data/site";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -22,10 +23,29 @@ export default async function Home() {
   };
   const accountHref = localePath(lang, PATHS.account);
 
+  // Diapositives du grand carrousel (photos : data/hero.ts, textes : dictionaries « hero »)
+  const featured = summarize(featuredCourse(today));
+  const slideContent: Record<HeroSlideId, Omit<HeroSlide, "id" | "photo" | "alt">> = {
+    nextRace: {
+      kicker: dict.hero.nextRace.kicker,
+      title: featured.name,
+      details: `${featured.dateLabel} · ${featured.place}`,
+      button: dict.course.details,
+      href: featured.href,
+    },
+    about: { ...dict.hero.about, href: localePath(lang, PATHS.about) },
+    volunteer: { ...dict.hero.volunteer, href: localePath(lang, PATHS.volunteers) },
+    find: { ...dict.hero.find, title: t(dict.hero.find.title, { n: courses.length }), href: localePath(lang, PATHS.courses) },
+  };
+  const heroSlides: HeroSlide[] = HERO_SLIDES.map((s) => ({ ...s, alt: dict.hero.alt[s.id], ...slideContent[s.id] }));
+
   return (
     <main>
-      {/* 1. Carrousel de vidéos : les 4 courses les plus dures */}
-      <HeroCarousel slides={hardestCourses(4).map(summarize)} labels={dict.hero} detailsLabel={dict.course.details} />
+      {/* Titre de la page pour les lecteurs d'écran (visible dans la barre de navigation) */}
+      <h1 className="sr-only">{SITE.name}</h1>
+
+      {/* 1. Grand carrousel de photos */}
+      <HeroCarousel slides={heroSlides} labels={dict.hero} />
 
       {/* 2. Compte à rebours (courses à venir avec une date exacte) */}
       <Countdown courses={list.filter((c) => c.date && !c.past)} labels={dict.countdown} />

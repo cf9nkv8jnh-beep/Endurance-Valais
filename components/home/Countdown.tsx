@@ -6,7 +6,6 @@ import type { CourseSummary } from "@/data/courses";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { swissTime } from "@/lib/swiss-time";
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // Horloge partagée : prévient React à chaque seconde
 const subscribeToClock = (onTick: () => void) => {
@@ -42,11 +41,14 @@ export default function Countdown({
   }
 
   const remaining = now === null ? null : Math.max(0, next.start - now);
+  // Chiffres affichés : jours sur 3 chiffres (ex. 005), le reste sur 2 ; « - » avant le 1er rendu
+  const digits = (value: number | null, size: number) =>
+    value === null ? Array(size).fill("-") : String(value).padStart(size, "0").split("");
   const units = [
-    { label: labels.days, value: remaining === null ? null : Math.floor(remaining / 86_400_000) },
-    { label: labels.hours, value: remaining === null ? null : Math.floor(remaining / 3_600_000) % 24 },
-    { label: labels.minutes, value: remaining === null ? null : Math.floor(remaining / 60_000) % 60 },
-    { label: labels.seconds, value: remaining === null ? null : Math.floor(remaining / 1000) % 60 },
+    { label: labels.days, digits: digits(remaining === null ? null : Math.floor(remaining / 86_400_000), 3) },
+    { label: labels.hours, digits: digits(remaining === null ? null : Math.floor(remaining / 3_600_000) % 24, 2) },
+    { label: labels.minutes, digits: digits(remaining === null ? null : Math.floor(remaining / 60_000) % 60, 2) },
+    { label: labels.seconds, digits: digits(remaining === null ? null : Math.floor(remaining / 1000) % 60, 2) },
   ];
 
   return (
@@ -55,14 +57,23 @@ export default function Countdown({
         {/* 1. Titre */}
         <h2 className="text-3xl uppercase md:text-4xl">{labels.label}</h2>
 
-        {/* 2. Compte à rebours */}
-        <div className="flex justify-center gap-6 sm:gap-10" role="timer" aria-live="off">
+        {/* 2. Compte à rebours « horloge à volets » : une plaquette par chiffre, « : » entre les groupes */}
+        <div className="flex items-start justify-center gap-1.5 sm:gap-3" role="timer" aria-live="off">
           {units.map((u, i) => (
-            <div key={u.label} className="min-w-14 text-center sm:min-w-20">
-              <p className="text-5xl font-light tabular-nums sm:text-7xl">
-                {u.value === null ? "--" : i === 0 ? u.value : pad(u.value)}
-              </p>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/60 sm:text-xs">{u.label}</p>
+            <div key={u.label} className="flex items-start gap-1.5 sm:gap-3">
+              {i > 0 && (
+                <span aria-hidden className="font-titres text-2xl leading-[2.75rem] text-white/70 sm:text-4xl sm:leading-[4.5rem]">
+                  :
+                </span>
+              )}
+              <div className="text-center">
+                <div className="flex gap-0.5 sm:gap-1">
+                  {u.digits.map((d, j) => (
+                    <FlipDigit key={j} digit={d} />
+                  ))}
+                </div>
+                <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/60 sm:text-xs">{u.label}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -82,5 +93,24 @@ export default function Countdown({
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Plaquette d'un chiffre, façon horloge à volets : fond gris foncé, ligne de séparation
+ * horizontale au milieu avec deux petites encoches, et un léger basculement quand le chiffre change.
+ */
+function FlipDigit({ digit }: { digit: string }) {
+  return (
+    <span className="relative flex h-11 w-8 items-center justify-center overflow-hidden rounded-[3px] bg-gradient-to-b from-[#3a3a3a] via-[#2a2a2a] to-[#1c1c1c] shadow-[0_2px_4px_rgba(0,0,0,0.6)] ring-1 ring-white/10 [perspective:200px] sm:h-[4.5rem] sm:w-12">
+      {/* La clé change avec le chiffre : la plaquette rejoue l'animation de basculement */}
+      <span key={digit} className="animate-flip font-titres text-3xl leading-none tabular-nums sm:text-5xl">
+        {digit}
+      </span>
+      {/* Ligne de séparation et encoches latérales */}
+      <span aria-hidden className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-black/70" />
+      <span aria-hidden className="absolute -left-0.5 top-1/2 h-1.5 w-1 -translate-y-1/2 rounded-full bg-black" />
+      <span aria-hidden className="absolute -right-0.5 top-1/2 h-1.5 w-1 -translate-y-1/2 rounded-full bg-black" />
+    </span>
   );
 }

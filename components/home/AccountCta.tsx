@@ -23,7 +23,7 @@ export default function AccountCta({
   return (
     <section className="grid bg-rouge text-white md:grid-cols-2">
       {/* Photo : remplit toute la hauteur de sa colonne */}
-      <div className="relative h-64 sm:h-80 md:h-auto md:min-h-[34rem]">
+      <div data-reveal-img="" suppressHydrationWarning className="relative h-64 sm:h-80 md:h-auto md:min-h-[34rem]">
         <Image src={PHOTO} alt={labels.imageAlt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
 

@@ -43,15 +43,8 @@ export type Course = {
    * Prime sur le calcul automatique. Laisser vide pour le calcul automatique.
    */
   inscriptionsOuvertes?: boolean;
-  /** Dénivelé positif du plus long parcours, en mètres (sert à choisir les courses « les plus dures »). */
+  /** Dénivelé positif du plus long parcours, en mètres. */
   elevationGain?: number;
-  /**
-   * Vidéo du carrousel d'accueil : fichier dans public/videos/courses/ (.mp4 ou .webm).
-   * Utilisée si la course fait partie des courses les plus dures (voir `hardestCourses`).
-   */
-  video?: string;
-  /** Image affichée pendant le chargement de la vidéo, en secours, et à la place de la vidéo sur mobile. */
-  poster?: string;
 };
 
 export type Organizer = {
@@ -88,8 +81,6 @@ export const courses: Course[] = [
     distances: [9, 60],
     coords: [46.1987, 7.1733],
     image: "/images/courses/defi-des-muverans.jpg",
-    video: "/videos/courses/defi-des-muverans.webm",
-    poster: "/videos/courses/defi-des-muverans.jpg",
     description: {
       fr: "Un 60 km, un 60 km en relais et un 9 km.",
       de: "Ein 60-km-Lauf, ein 60-km-Staffellauf und ein 9-km-Lauf.",
@@ -104,8 +95,6 @@ export const courses: Course[] = [
     distances: [6.8, 15, 21, 45], // TODO : vérifier les 2 distances intermédiaires
     coords: [45.9497, 7.2083],
     image: "/images/courses/trail-du-velan.jpg",
-    video: "/videos/courses/trail-du-velan.webm",
-    poster: "/videos/courses/trail-du-velan.jpg",
     description: {
       fr: "Quatre parcours de 6,8 à 45 km, au pied du Mont Vélan et du Grand Combin.",
       de: "Vier Strecken von 6,8 bis 45 km, am Fuss des Mont Vélan und des Grand Combin.",
@@ -135,8 +124,6 @@ export const courses: Course[] = [
     elevationGain: 2200,
     coords: [46.2493, 7.4592],
     image: "/images/courses/trail-de-bouzerou.jpg",
-    video: "/videos/courses/trail-de-bouzerou.webm",
-    poster: "/videos/courses/trail-de-bouzerou.jpg",
     description: {
       fr: "Quatre courses jusqu'à 33 km et 2200 m de dénivelé, organisées par le Ski-Club de Grône.",
       de: "Vier Läufe bis 33 km und 2200 Höhenmeter, organisiert vom Ski-Club Grône.",
@@ -168,8 +155,6 @@ export const courses: Course[] = [
     elevationGain: 3500,
     coords: [46.1795, 7.293],
     image: "/images/courses/inalpe-dynafit-trail.jpg",
-    video: "/videos/courses/inalpe-dynafit-trail.webm",
-    poster: "/videos/courses/inalpe-dynafit-trail.jpg",
     description: {
       fr: "Des parcours de 15,5 km, 30 km et 42 km (3500 m de dénivelé pour le plus long), ainsi que des courses pour enfants.",
       de: "Strecken von 15,5 km, 30 km und 42 km (3500 Höhenmeter für die längste) sowie Kinderläufe.",
@@ -311,6 +296,15 @@ export const partners: Partner[] = Array.from(
     .values(),
 );
 
+/**
+ * Course mise en avant dans le carrousel d'accueil : la prochaine course datée ;
+ * sinon la course la plus récente du catalogue ; sinon la première de la liste.
+ */
+export function featuredCourse(today: string): Course {
+  const dated = courses.filter((c) => c.date).sort((a, b) => a.date!.localeCompare(b.date!));
+  return dated.find((c) => !isPast(c, today)) ?? dated.at(-1) ?? courses[0];
+}
+
 // ---------- État des inscriptions (badge des cartes) ----------
 
 export type RegistrationStatus = "open" | "closed" | null;
@@ -332,25 +326,6 @@ export function registrationStatus(course: Course, today: string): RegistrationS
   return "open";
 }
 
-// ---------- Courses les plus dures (vidéos de l'accueil) ----------
-
-/** Distance du plus long parcours d'une course. */
-const longestDistance = (c: Course) => Math.max(0, ...c.distances);
-
-/**
- * Les `count` courses les plus dures du catalogue : la plus longue distance d'abord,
- * puis le plus de dénivelé pour départager. Se met à jour quand on ajoute des courses.
- */
-export function hardestCourses(count = 4): Course[] {
-  return [...courses]
-    .filter((c) => c.format !== "backyard")
-    .sort(
-      (a, b) =>
-        longestDistance(b) - longestDistance(a) || (b.elevationGain ?? 0) - (a.elevationGain ?? 0),
-    )
-    .slice(0, count);
-}
-
 /** Données légères envoyées aux composants navigateur (carrousels, carte, compte à rebours). */
 export type CourseSummary = {
   slug: string;
@@ -363,9 +338,6 @@ export type CourseSummary = {
   startTime?: string;
   coords: [number, number];
   image: string;
-  video?: string;
-  /** Image de secours de la vidéo (sinon la photo de la course). */
-  poster: string;
   past: boolean;
   status: RegistrationStatus;
 };
@@ -374,7 +346,6 @@ export function toSummary(
   course: Course,
   { today, lang, dateTbc }: { today: string; lang: Locale; dateTbc: string },
 ): CourseSummary {
-  const image = course.image ?? DEFAULT_IMAGE;
   return {
     slug: course.slug,
     href: localePath(lang, `/courses/${course.slug}`),
@@ -384,9 +355,7 @@ export function toSummary(
     date: course.date,
     startTime: course.startTime,
     coords: course.coords,
-    image,
-    video: course.video,
-    poster: course.poster ?? image,
+    image: course.image ?? DEFAULT_IMAGE,
     past: isPast(course, today),
     status: registrationStatus(course, today),
   };

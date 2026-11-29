@@ -33,12 +33,34 @@
     "backyard": "Backyard"
   },
   "hero": {
-    "tagline1": "Treue belohnen.",
-    "tagline2": "Lokale Läufe stärken.",
-    "slides": "Läufe im Fokus",
-    "previous": "Vorheriges Foto",
-    "next": "Nächstes Foto",
-    "goTo": "Anzeigen: {name}"
+    "slides": "Im Fokus",
+    "previous": "Vorherige Folie",
+    "next": "Nächste Folie",
+    "goTo": "Anzeigen: {name}",
+    "nextRace": {
+      "kicker": "Nächster Lauf"
+    },
+    "about": {
+      "kicker": "Über uns",
+      "title": "Lokal laufen, gemeinsam",
+      "button": "Das Projekt entdecken"
+    },
+    "volunteer": {
+      "kicker": "Freiwillige werden",
+      "title": "Erlebe den Lauf von der anderen Seite",
+      "button": "Ich mache mit"
+    },
+    "find": {
+      "kicker": "Finde deinen nächsten Lauf",
+      "title": "{n} Läufe im ganzen Wallis",
+      "button": "Alle Läufe ansehen"
+    },
+    "alt": {
+      "nextRace": "Läufer auf einem Bergweg",
+      "about": "Gruppe von Freunden beim Wandern vor Felsgipfeln",
+      "volunteer": "Freiwillige bereiten die Verpflegung vor",
+      "find": "Wanderin auf einem Weg in einem Bergtal"
+    }
   },
   "countdown": {
     "label": "Nächster Lauf",

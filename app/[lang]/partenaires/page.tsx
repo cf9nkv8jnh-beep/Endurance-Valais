@@ -34,9 +34,9 @@ export default async function PartnersPage() {
 
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {partners.map((p) => (
-              <li key={p.name} className="flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg">
+              <li key={p.name} className="flex flex-col rounded-carte border border-gray-200 bg-white p-6 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg">
                 {/* Logo (ou espace réservé) */}
-                <div className="relative mb-6 flex aspect-[3/2] items-center justify-center rounded-lg bg-gray-50">
+                <div data-reveal-img="" suppressHydrationWarning className="relative mb-6 flex aspect-[3/2] items-center justify-center rounded-carte bg-gray-50">
                   {p.logo ? (
                     <Image src={p.logo} alt={p.name} fill sizes="300px" className="object-contain p-6" />
                   ) : (
@@ -74,7 +74,7 @@ export default async function PartnersPage() {
           {SPONSORS.length > 0 && (
             <ul className="my-10 grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
               {SPONSORS.map((s) => (
-                <li key={s.name} className="relative aspect-[3/2] rounded-xl border border-gray-200 bg-white">
+                <li key={s.name} className="relative aspect-[3/2] rounded-carte border border-gray-200 bg-white">
                   <a href={s.url} target="_blank" rel="noreferrer">
                     <Image src={s.logo} alt={s.name} fill sizes="250px" className="object-contain p-6" />
                   </a>

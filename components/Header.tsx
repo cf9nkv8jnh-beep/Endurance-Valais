@@ -145,7 +145,7 @@ export default function Header({ lang, nav, categories, locations }: Props) {
           className={`flex shrink-0 items-center gap-3 ${iconLinkClass}`}
         >
           <Logo />
-          <span className="hidden text-sm font-light uppercase tracking-[0.25em] sm:inline">{SITE.name}</span>
+          <span className="text-xs font-light uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.25em]">{SITE.name}</span>
         </Link>
 
         {/* Onglets (ordinateur) */}
@@ -165,7 +165,7 @@ export default function Header({ lang, nav, categories, locations }: Props) {
 
                 {open === item.id && item.columns && (
                   // Méga-menu sur toute la largeur
-                  <div id={`menu-${item.id}`} className="absolute inset-x-0 top-full border-t border-white/10 bg-gris-menu shadow-lg">
+                  <div id={`menu-${item.id}`} className="motif-sombre absolute inset-x-0 top-full border-t border-white/10 bg-gris-menu shadow-lg">
                     <div className="mx-auto grid max-w-7xl grid-cols-3 gap-12 px-10 py-12">
                       {item.columns.map((col, i) => (
                         <div key={col.title} className={i > 0 ? "border-l border-white/15 pl-12" : ""}>
@@ -189,7 +189,7 @@ export default function Header({ lang, nav, categories, locations }: Props) {
                   // Petit menu déroulant
                   <ul
                     id={`menu-${item.id}`}
-                    className="absolute left-1/2 top-full w-56 -translate-x-1/2 divide-y divide-white/15 rounded-b-md bg-gris-menu px-6 py-2 shadow-lg"
+                    className="motif-sombre absolute left-1/2 top-full w-56 -translate-x-1/2 divide-y divide-white/15 bg-gris-menu px-6 py-2 shadow-lg"
                   >
                     {item.links.map((l) => (
                       <li key={l.href}>
@@ -236,7 +236,7 @@ export default function Header({ lang, nav, categories, locations }: Props) {
         <nav
           id="mobile-menu"
           aria-label={nav.mobileNav}
-          className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-gris-menu px-6 pb-8 pt-2 lg:hidden"
+          className="motif-sombre relative max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-gris-menu px-6 pb-8 pt-2 lg:hidden"
         >
           <ul className="divide-y divide-white/15 text-sm font-light uppercase tracking-[0.2em]">
             {items.map((item) =>

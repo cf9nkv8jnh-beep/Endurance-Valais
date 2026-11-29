@@ -48,7 +48,7 @@ export default async function LoyaltyPage() {
           <p className="mb-10 text-gray-600">{text.perFinish}</p>
 
           {/* Points par course terminée, selon la catégorie */}
-          <ul className="mb-6 grid gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mb-6 grid gap-px overflow-hidden rounded-carte border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(LOYALTY.pointsPerFinish).map(([category, points]) => (
               <li key={category} className="bg-white p-6">
                 <p className="text-4xl font-semibold tabular-nums">{points}</p>
@@ -66,7 +66,7 @@ export default async function LoyaltyPage() {
               { icon: HandHelping, points: LOYALTY.volunteerPoints, ...text.volunteer },
               { icon: Compass, points: LOYALTY.discoveryBonus, ...text.discovery },
             ].map(({ icon: Icon, points, title, text: body }) => (
-              <li key={title} className="flex gap-5 rounded-xl border border-gray-200 bg-white p-6">
+              <li key={title} className="flex gap-5 rounded-carte border border-gray-200 bg-white p-6">
                 <Icon aria-hidden strokeWidth={1.25} className="h-8 w-8 shrink-0 text-rouge" />
                 <div>
                   <p className="font-semibold">
@@ -91,7 +91,7 @@ export default async function LoyaltyPage() {
               return (
                 <li
                   key={level.id}
-                  className={`flex flex-col rounded-xl border bg-white p-8 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${top ? "border-rouge" : "border-gray-200"}`}
+                  className={`flex flex-col rounded-carte border bg-white p-8 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${top ? "border-rouge" : "border-gray-200"}`}
                 >
                   <Award
                     aria-hidden

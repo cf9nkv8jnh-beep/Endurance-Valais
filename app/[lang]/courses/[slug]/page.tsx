@@ -45,7 +45,7 @@ export default async function CoursePage({ params }: { params: Params }) {
 
   return (
     <main className="motif bg-white text-black">
-      <div className="relative h-[50vh] min-h-80">
+      <div data-reveal-img="" suppressHydrationWarning className="relative h-[50vh] min-h-80">
         <Image
           src={course.image ?? DEFAULT_IMAGE}
           alt=""

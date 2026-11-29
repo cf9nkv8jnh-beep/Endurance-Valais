@@ -24,15 +24,18 @@ export default function WhySection({ labels, valuesHref }: { labels: Dictionary[
             return (
               <li
                 key={v.id}
-                className="group relative aspect-[3/4] w-[70%] shrink-0 snap-start overflow-hidden rounded-xl bg-black/20 shadow-lg transition duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl sm:w-[45%] md:w-auto"
+                className="group relative aspect-[3/4] w-[70%] shrink-0 snap-start overflow-hidden rounded-carte bg-black/20 shadow-lg transition duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl sm:w-[45%] md:w-auto"
               >
-                <Image
-                  src={v.photo}
-                  alt={item.alt}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 70vw"
-                  className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
-                />
+                {/* Photo : apparaît en fondu au défilement */}
+                <div data-reveal-img="" suppressHydrationWarning className="absolute inset-0">
+                  <Image
+                    src={v.photo}
+                    alt={item.alt}
+                    fill
+                    sizes="(min-width: 768px) 25vw, 70vw"
+                    className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                  />
+                </div>
                 {/* Dégradé pour la lisibilité du titre */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
                 <h3 className="absolute inset-x-0 bottom-0 p-5 text-2xl uppercase">

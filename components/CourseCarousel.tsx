@@ -96,7 +96,7 @@ export default function CourseCarousel({
               i === courses.length - 1 ? "snap-end" : "snap-start"
             }`}
           >
-            <CourseCard course={course} labels={cardLabels} className="w-full" />
+            <CourseCard course={course} labels={cardLabels} revealIndex={i} className="w-full" />
           </li>
         ))}
       </ul>

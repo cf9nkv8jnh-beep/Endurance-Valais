@@ -42,7 +42,7 @@ export default async function AboutPage() {
           </h2>
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map(({ key, icon: Icon }) => (
-              <li key={key} className="rounded-xl border border-gray-200 bg-white p-8 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg">
+              <li key={key} className="rounded-carte border border-gray-200 bg-white p-8 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg">
                 <Icon aria-hidden strokeWidth={1.25} className="mb-6 h-8 w-8 text-rouge" />
                 <h3 className="mb-3 text-xl uppercase">
                   {about.values[key].title}

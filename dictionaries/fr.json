@@ -33,12 +33,34 @@
     "backyard": "Backyard"
   },
   "hero": {
-    "tagline1": "Récompenser la fidélité.",
-    "tagline2": "Renforcer les courses locales.",
-    "slides": "Courses à la une",
-    "previous": "Photo précédente",
-    "next": "Photo suivante",
-    "goTo": "Afficher : {name}"
+    "slides": "À la une",
+    "previous": "Diapositive précédente",
+    "next": "Diapositive suivante",
+    "goTo": "Afficher : {name}",
+    "nextRace": {
+      "kicker": "Prochaine course"
+    },
+    "about": {
+      "kicker": "À propos de nous",
+      "title": "Courir local, ensemble",
+      "button": "Découvrir le projet"
+    },
+    "volunteer": {
+      "kicker": "Devenir bénévole",
+      "title": "Vis la course de l’autre côté",
+      "button": "Je m’engage"
+    },
+    "find": {
+      "kicker": "Trouve ta prochaine course",
+      "title": "{n} courses à travers le Valais",
+      "button": "Voir toutes les courses"
+    },
+    "alt": {
+      "nextRace": "Coureur sur un sentier de montagne",
+      "about": "Groupe d’amis en randonnée au pied de sommets rocheux",
+      "volunteer": "Bénévoles qui préparent le ravitaillement",
+      "find": "Randonneuse sur un sentier dans une vallée de montagne"
+    }
   },
   "countdown": {
     "label": "Prochaine course",

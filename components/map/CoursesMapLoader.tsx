@@ -17,7 +17,7 @@ export default function CoursesMapLoader({
   detailsLabel: string;
 }) {
   return (
-    <div className="relative z-0 h-[60vh] min-h-96 overflow-hidden rounded-xl ring-1 ring-black/10">
+    <div className="relative z-0 h-[60vh] min-h-96 overflow-hidden rounded-carte ring-1 ring-black/10">
       <CoursesMap courses={courses} detailsLabel={detailsLabel} />
     </div>
   );

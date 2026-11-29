@@ -21,15 +21,17 @@
   --opacite-motif: 0.6;
   /* Taille d'une répétition du motif (les lignes font environ 1 px à cette taille) */
   --taille-motif: 640px;
+  /* Même motif dans les menus déroulants et le menu burger (fond gris foncé) :
+     lignes à peine plus claires que le fond, presque invisibles. */
+  --couleur-motif-sombre: #3a3a3a;
+  --opacite-motif-sombre: 0.7;
 
-  /* Section rouge « Pourquoi Endurance Valais ? » : dégradé rouge → orange
-     + motif de courbes de niveau en blanc. */
+  /* Arrondi des cartes, photos et badges (0 = angles droits ; ex. 12px pour arrondir) */
+  --rayon: 0;
+
+  /* Section « Pourquoi Endurance Valais ? » : dégradé rouge → orange */
   --degrade-rouge-debut: #ff0801; /* en haut */
   --degrade-rouge-fin: #ff741d; /* en bas */
-  --motif-rouge: url("/images/motif-courbes-blanc.webp");
-  /* Opacité du motif blanc sur le rouge (léger = 0.10 à 0.20) */
-  --opacite-motif-rouge: 0.14;
-  --taille-motif-rouge: 1100px;
 }
 
 @theme inline {
@@ -43,11 +45,27 @@
   --color-gris-survol: var(--gris-survol);
   --color-gris-menu: var(--gris-menu);
   --font-titres: var(--police-titres);
+  /* Classe rounded-carte (cartes, photos, badges), réglée par --rayon */
+  --radius-carte: var(--rayon);
 }
 
 @theme {
   /* Apparition en fondu (texte du carrousel de l'accueil) */
   --animate-fade-in: fade-in 0.8s ease-out both;
+
+  /* Basculement d'une plaquette du compte à rebours quand le chiffre change */
+  --animate-flip: flip 0.35s ease-out;
+
+  @keyframes flip {
+    from {
+      transform: rotateX(-80deg);
+      opacity: 0.3;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
 
   @keyframes fade-in {
     from {
@@ -172,22 +190,30 @@
   }
 }
 
-/* Grande zone rouge : dégradé + motif blanc léger (ajouter la classe `fond-rouge`).
-   L'élément doit être positionné (relative, sticky, absolute…). Le motif reste
-   derrière le contenu et ne capte pas les clics. */
+/* Grande zone rouge en dégradé (ajouter la classe `fond-rouge`) */
 @utility fond-rouge {
-  isolation: isolate;
   color: white;
   background-image: linear-gradient(180deg, var(--degrade-rouge-debut), var(--degrade-rouge-fin));
+}
+
+/* Motif sombre des menus déroulants et du menu burger (classe `motif-sombre`).
+   L'élément doit déjà être positionné (absolute, relative…). Le motif reste derrière
+   les liens et ne capte pas les clics. */
+@utility motif-sombre {
+  isolation: isolate;
   &::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: var(--motif-rouge);
-    background-size: var(--taille-motif-rouge);
-    background-repeat: repeat;
-    opacity: var(--opacite-motif-rouge);
+    background-color: var(--couleur-motif-sombre);
+    -webkit-mask-image: url("/images/motif-bois.svg");
+    mask-image: url("/images/motif-bois.svg");
+    -webkit-mask-size: var(--taille-motif);
+    mask-size: var(--taille-motif);
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+    opacity: var(--opacite-motif-sombre);
     pointer-events: none;
   }
 }
@@ -216,12 +242,27 @@
   transform: translateY(24px);
 }
 
+/* Apparition progressive des photos au défilement (voir components/ImageReveal.tsx).
+   Sans JavaScript, l'attribut reste vide et la photo est visible normalement.
+   --delai : décalage d'apparition (cartes du carrousel des courses). */
+[data-reveal-img] {
+  transition:
+    opacity 0.7s ease-out var(--delai, 0ms),
+    transform 0.7s ease-out var(--delai, 0ms);
+}
+[data-reveal-img="pending"] {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
 /* Réduction des animations : pas de mouvement ni de fondu */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-flip {
     animation: none;
   }
-  [data-reveal] {
+  [data-reveal],
+  [data-reveal-img] {
     opacity: 1 !important;
     transform: none !important;
     transition: none;

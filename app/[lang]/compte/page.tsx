@@ -14,7 +14,7 @@ export default async function AccountPage() {
 
   return (
     <main className="motif bg-gray-50 px-6 py-20 text-black">
-      <div className="mx-auto max-w-md rounded-xl border border-gray-200 bg-white p-8 shadow-sm sm:p-10">
+      <div className="mx-auto max-w-md rounded-carte border border-gray-200 bg-white p-8 shadow-sm sm:p-10">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <Logo className="h-10 w-10" />
           <h1 className="text-2xl uppercase">{account.title}</h1>
