@@ -92,7 +92,7 @@ export default function CourseCarousel({
           <li
             key={course.slug}
             // La dernière carte s'aligne sur le bord droit : la fin du carrousel est un point d'arrêt valide
-            className={`flex w-[85%] shrink-0 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] ${
+            className={`flex w-[68%] shrink-0 sm:w-[calc((100%-1.5rem)/2*0.8)] lg:w-[calc((100%-3rem)/3*0.8)] ${
               i === courses.length - 1 ? "snap-end" : "snap-start"
             }`}
           >
@@ -108,7 +108,7 @@ export default function CourseCarousel({
             aria-label={labels.previous}
             disabled={atStart}
             onClick={() => scrollByCard(-1)}
-            className={`${arrowClass} bg-black enabled:hover:bg-rouge`}
+            className={`${arrowClass} bg-black enabled:hover:bg-gray-700`}
           >
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </button>
@@ -117,7 +117,7 @@ export default function CourseCarousel({
             aria-label={labels.next}
             disabled={atEnd}
             onClick={() => scrollByCard(1)}
-            className={`${arrowClass} bg-rouge enabled:hover:bg-rouge-fonce`}
+            className={`${arrowClass} bg-black enabled:hover:bg-gray-700`}
           >
             <ChevronRight aria-hidden className="h-5 w-5" />
           </button>
@@ -131,7 +131,7 @@ export default function CourseCarousel({
               aria-label={t(labels.goTo, { name: c.name })}
               aria-current={i === active}
               onClick={() => scrollToCard(i)}
-              className={`h-1 w-6 transition-colors md:w-8 ${i === active ? "bg-black" : "bg-rouge hover:bg-rouge-fonce"}`}
+              className={`h-1 w-6 transition-colors md:w-8 ${i === active ? "bg-black" : "bg-gray-300 hover:bg-gray-500"}`}
             />
           ))}
         </div>

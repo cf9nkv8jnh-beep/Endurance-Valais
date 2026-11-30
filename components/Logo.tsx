@@ -1,20 +1,13 @@
-// Logo provisoire. Pour mettre le vrai logo plus tard :
-// place le fichier dans /public (ex. public/logo.svg) et remplace le <svg> par
-// <Image src="/logo.svg" alt="" width={32} height={32} />  (import Image from "next/image").
+// Logo du site : montagne rouge enneigée (dessin original ; le rouge vient du texte, ex. className="text-rouge").
+// Pour mettre un autre logo : remplace le <svg>, ou utilise <Image src="/logo.svg" … />.
 
-export default function Logo({ className = "h-8 w-8" }: { className?: string }) {
+export default function Logo({ className = "h-8" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinejoin="round"
-      aria-hidden
-      className={className}
-    >
-      <path d="M2 27 12 9l5 8 4-6 9 16Z" />
-      <path d="m9.5 13.5 2.5 2 2.5-2.5" />
+    <svg viewBox="0 0 64 40" fill="currentColor" aria-hidden className={`w-auto ${className}`}>
+      {/* Silhouette des trois sommets et ligne de base */}
+      <path d="M1 36 16 16 23 25.5 35 3 47 22 51.5 15.5 63 36ZM1 38h62v1.600H1Z" />
+      {/* Neige sur les versants gauches */}
+      <path fill="#fff" d="M16 18.5 8.5 29 13 27.5 12.5 32 17 26.500ZM35 6.5 25 25.5 30 23.5 27 32 34.5 25 34 30.5 38.5 21 36.5 19Z" />
     </svg>
   );
 }

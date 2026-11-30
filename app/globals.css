@@ -4,13 +4,26 @@
    RÉGLAGES DU SITE : modifie ces valeurs, tout le site suit.
    ============================================================================ */
 :root {
-  /* Le rouge du site (sections, boutons, flèches, compte à rebours, carte…) */
+  /* Le rouge du site : logo, badge « Inscriptions ouvertes », chiffres du compte à rebours,
+     section « Crée ton compte » (et messages d'erreur des formulaires) */
   --rouge: #c8102e;
   /* Couleur des liens de la barre de navigation au survol */
   --gris-survol: #b0b0b0;
 
   /* Police des titres (chargée dans app/[lang]/layout.tsx avec next/font) */
-  --police-titres: var(--font-barlow), "Arial Narrow", sans-serif;
+  --police-titres: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+
+  /* Compte à rebours : chiffres à sept segments (police DSEG7, app/fonts) */
+  --police-chrono: var(--font-dseg7), monospace;
+
+  /* Cartes de courses : fond, et couleur du titre et du lien au survol */
+  --gris-carte: #e4e4e4;
+  --gris-carte-survol: #1c1c1c;
+  --jaune: #ffd400;
+
+  /* Bande du compte à rebours et section « Pourquoi Endurance Valais ? » */
+  --gris-compte: #454545;
+  --gris-section: #6e6e6e;
 
   /* Barre de navigation : panneaux des menus déroulants et menu burger */
   --gris-menu: #2a2a2a;
@@ -28,15 +41,13 @@
 
   /* Arrondi des cartes, photos et badges (0 = angles droits ; ex. 12px pour arrondir) */
   --rayon: 0;
-
-  /* Section « Pourquoi Endurance Valais ? » : dégradé rouge → orange */
-  --degrade-rouge-debut: #ff0801; /* en haut */
-  --degrade-rouge-fin: #ff741d; /* en bas */
+  /* Coins arrondis des cartes de valeurs (« Pourquoi Endurance Valais ? ») */
+  --rayon-valeurs: 1.25rem;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist);
+  --font-titres: var(--police-titres);
 
   /* Classes Tailwind basées sur les réglages ci-dessus : bg-rouge, text-rouge, border-rouge… */
   --color-rouge: var(--rouge);
@@ -44,28 +55,19 @@
   --color-rouge-clair: color-mix(in srgb, var(--rouge) 7%, white);
   --color-gris-survol: var(--gris-survol);
   --color-gris-menu: var(--gris-menu);
-  --font-titres: var(--police-titres);
+  --color-gris-carte: var(--gris-carte);
+  --color-gris-carte-survol: var(--gris-carte-survol);
+  --color-jaune: var(--jaune);
+  --color-gris-compte: var(--gris-compte);
+  --color-gris-section: var(--gris-section);
   /* Classe rounded-carte (cartes, photos, badges), réglée par --rayon */
   --radius-carte: var(--rayon);
+  --radius-valeur: var(--rayon-valeurs);
 }
 
 @theme {
   /* Apparition en fondu (texte du carrousel de l'accueil) */
   --animate-fade-in: fade-in 0.8s ease-out both;
-
-  /* Basculement d'une plaquette du compte à rebours quand le chiffre change */
-  --animate-flip: flip 0.35s ease-out;
-
-  @keyframes flip {
-    from {
-      transform: rotateX(-80deg);
-      opacity: 0.3;
-    }
-    to {
-      transform: none;
-      opacity: 1;
-    }
-  }
 
   @keyframes fade-in {
     from {
@@ -90,7 +92,7 @@
 
 /* Titres de section de la page d'accueil : grande taille (police et graisse : voir « Titres » plus bas) */
 @utility titre-section {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
 }
 
 /* Boutons : forme commune + variantes de couleur */
@@ -103,8 +105,8 @@
   border: 1px solid transparent;
   border-radius: 0.375rem;
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
+  font-weight: 400;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   transition:
     background-color 0.2s ease,
@@ -119,24 +121,24 @@
     outline-offset: 3px;
   }
 }
-/* Plein rouge */
-@utility btn-rouge {
-  background-color: var(--rouge);
-  border-color: var(--rouge);
-  color: white;
+/* Plein blanc, texte noir (sur photo, vidéo ou fond sombre) */
+@utility btn-clair {
+  background-color: white;
+  border-color: white;
+  color: black;
   &:hover {
-    background-color: var(--color-rouge-fonce);
-    border-color: var(--color-rouge-fonce);
+    background-color: #d9d9d9;
+    border-color: #d9d9d9;
   }
 }
-/* Plein noir (devient rouge au survol) */
+/* Plein noir */
 @utility btn-noir {
   background-color: black;
   border-color: black;
   color: white;
   &:hover {
-    background-color: var(--rouge);
-    border-color: var(--rouge);
+    background-color: #404040;
+    border-color: #404040;
   }
 }
 /* Plein blanc, texte rouge (sur fond rouge) */
@@ -148,13 +150,13 @@
     background-color: rgb(255 255 255 / 0.88);
   }
 }
-/* Contour blanc (sur fond rouge ou sombre) */
+/* Contour blanc (sur fond sombre ou rouge) */
 @utility btn-contour-blanc {
   border-color: white;
   color: white;
   &:hover {
     background-color: white;
-    color: var(--rouge);
+    color: black;
   }
 }
 /* Contour noir (sur fond clair) */
@@ -190,10 +192,14 @@
   }
 }
 
-/* Grande zone rouge en dégradé (ajouter la classe `fond-rouge`) */
-@utility fond-rouge {
-  color: white;
-  background-image: linear-gradient(180deg, var(--degrade-rouge-debut), var(--degrade-rouge-fin));
+/* Chiffres du compte à rebours : rouges, à chasse fixe, léger halo lumineux */
+@utility chrono {
+  font-family: var(--police-chrono);
+  font-size: clamp(1.5rem, 4.4vw, 3.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--rouge);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--rouge) 60%, transparent);
 }
 
 /* Motif sombre des menus déroulants et du menu burger (classe `motif-sombre`).
@@ -218,16 +224,35 @@
   }
 }
 
-/* Titres : police d'affichage (--police-titres), gras épais, majuscules.
-   Uniquement dans le contenu des pages : la barre de navigation et le pied de page
-   gardent leur style. Les classes de taille (text-3xl…) restent utilisables. */
+/* Titres du contenu des pages : police --police-titres, majuscules. La police n'a qu'une graisse
+   (déjà très grasse) : pas de faux gras. L'interligne laisse la place aux accents des capitales. */
 @layer base {
   main :is(h1, h2, h3) {
     font-family: var(--police-titres);
-    font-weight: 800;
+    font-weight: 400;
+    font-synthesis: none;
     text-transform: uppercase;
-    letter-spacing: 0.01em;
-    line-height: 1.05;
+    letter-spacing: 0.005em;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Barre de temps du carrousel de l'accueil (durée et pause : components/home/HeroCarousel.tsx) */
+.hero-progress {
+  animation: hero-progress linear forwards;
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -257,8 +282,7 @@
 
 /* Réduction des animations : pas de mouvement ni de fondu */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in,
-  .animate-flip {
+  .animate-fade-in {
     animation: none;
   }
   [data-reveal],

@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import CourseCard from "@/components/CourseCard";
 import CoursesMapLoader from "@/components/map/CoursesMapLoader";
 import { categoryIds, courses, filterCourses, locations, sortCourses, toSummary } from "@/data/courses";
-import { PATHS, SITE } from "@/data/site";
+import { PATHS, SHOW_LOCATION_FILTER, SITE } from "@/data/site";
 import { localePath, t } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getToday } from "@/lib/today";
@@ -21,7 +21,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   return (
     <main className="motif min-h-screen bg-white text-black">
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-8">
-        <h1 className="mb-4 text-3xl uppercase md:text-5xl">
+        <h1 className="mb-4 text-4xl md:text-6xl">
           {dict.coursesPage.title}
         </h1>
         <p className="mb-10 text-lg text-gray-600">
@@ -44,12 +44,12 @@ async function FilteredCourses({ searchParams }: { searchParams: SearchParams })
   const base = localePath(lang, PATHS.courses);
 
   const list = sortCourses(filterCourses(courses, { type, lieu }), today).map((c) =>
-    toSummary(c, { today, lang, dateTbc: dict.course.dateTbc }),
+    toSummary(c, { today, lang, provisionalLabel: dict.course.provisionalDate }),
   );
   const cardLabels = {
     details: dict.course.details,
     statusOpen: dict.course.statusOpen,
-    statusClosed: dict.course.statusClosed,
+    statusFull: dict.course.statusFull,
   };
 
   const chip = (active: boolean) =>
@@ -70,13 +70,15 @@ async function FilteredCourses({ searchParams }: { searchParams: SearchParams })
             </Link>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2">
-          {locations.map((l) => (
-            <Link key={l.slug} href={`${base}?lieu=${l.slug}`} className={chip(lieu === l.slug)}>
-              {l.name}
-            </Link>
-          ))}
-        </div>
+        {SHOW_LOCATION_FILTER && (
+          <div className="flex flex-wrap gap-2">
+            {locations.map((l) => (
+              <Link key={l.slug} href={`${base}?lieu=${l.slug}`} className={chip(lieu === l.slug)}>
+                {l.name}
+              </Link>
+            ))}
+          </div>
+        )}
       </nav>
 
       <CoursesMapLoader courses={list} detailsLabel={dict.course.details} />
@@ -90,7 +92,7 @@ async function FilteredCourses({ searchParams }: { searchParams: SearchParams })
       {list.length === 0 ? (
         <p className="text-gray-600">{dict.coursesPage.empty}</p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((course, i) => (
             <CourseCard key={course.slug} course={course} labels={cardLabels} revealIndex={i} />
           ))}

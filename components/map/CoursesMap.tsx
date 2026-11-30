@@ -12,11 +12,11 @@ const VALAIS_BOUNDS: L.LatLngBoundsExpression = [
   [46.45, 8.45],
 ];
 
-// Marqueur rouge en CSS (évite les icônes par défaut de Leaflet, cassées avec les bundlers)
+// Marqueur en CSS (évite les icônes par défaut de Leaflet, cassées avec les bundlers)
 const pin = (past: boolean) =>
   L.divIcon({
     className: "",
-    html: `<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${past ? "#71717a" : "var(--rouge)"};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>`,
+    html: `<span style="display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:${past ? "#71717a" : "#1c1c1c"};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>`,
     iconSize: [22, 22],
     iconAnchor: [11, 22],
     popupAnchor: [0, -22],
@@ -28,7 +28,8 @@ const escapeHtml = (s: string) =>
 const popupHtml = (c: CourseSummary, detailsLabel: string) => `
   <p style="margin:0;font-size:14px;font-weight:600">${escapeHtml(c.name)}</p>
   <p style="margin:4px 0 0;font-size:12px;color:#4b5563">${escapeHtml(c.dateLabel)} · ${escapeHtml(c.place)}</p>
-  <a href="${c.href}" data-internal style="display:inline-block;margin-top:8px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--rouge)">
+  ${c.provisional ? `<p style="margin:2px 0 0;font-size:11px;color:#6b7280">${escapeHtml(c.provisional)}</p>` : ""}
+  <a href="${c.href}" data-internal style="display:inline-block;margin-top:8px;font-size:12px;text-transform:uppercase;color:#000">
     ${escapeHtml(detailsLabel)} →
   </a>`;
 

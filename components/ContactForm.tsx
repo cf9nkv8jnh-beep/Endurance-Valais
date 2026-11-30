@@ -19,7 +19,7 @@ export default function ContactForm({ email, labels }: { email: string; labels: 
   };
 
   const fieldClass =
-    "mt-2 w-full rounded-md border border-gray-300 bg-white px-4 py-3 font-light outline-none transition-colors duration-200 focus:border-black";
+    "mt-2 w-full rounded-md border border-gray-300 bg-white px-4 py-3 outline-none transition-colors duration-200 focus:border-black";
   const labelClass = "block text-xs uppercase tracking-[0.2em] text-gray-600";
 
   return (

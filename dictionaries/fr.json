@@ -8,9 +8,7 @@
     "homeLink": "{site}, accueil",
     "home": "Accueil",
     "courses": "Courses",
-    "allCourses": "Toutes les courses",
     "seeAllCourses": "Voir toutes les courses",
-    "byType": "Courses par type",
     "byLocation": "Courses par localisation",
     "volunteers": "Bénévoles",
     "about": "À propos",
@@ -23,7 +21,11 @@
     "closeMenu": "Fermer le menu",
     "loyalty": "Programme fidélité",
     "information": "Informations",
-    "account": "Mon compte"
+    "account": "Mon compte",
+    "byDistance": "Courses par distance",
+    "whoWeAre": "Qui sommes-nous",
+    "photos": "Photos",
+    "news": "News"
   },
   "categories": {
     "decouverte": "0-20 km · Découverte",
@@ -43,23 +45,26 @@
     "about": {
       "kicker": "À propos de nous",
       "title": "Courir local, ensemble",
-      "button": "Découvrir le projet"
+      "button": "Découvrir le projet",
+      "details": "Le projet qui fait vivre les courses locales du Valais."
     },
     "volunteer": {
       "kicker": "Devenir bénévole",
       "title": "Vis la course de l’autre côté",
-      "button": "Je m’engage"
+      "button": "Je m’engage",
+      "details": "Sans bénévoles, pas de départ : rejoins l'équipe d'une course."
     },
     "find": {
       "kicker": "Trouve ta prochaine course",
       "title": "{n} courses à travers le Valais",
-      "button": "Voir toutes les courses"
+      "button": "Voir toutes les courses",
+      "details": "Choisis ta distance, ton lieu, et lance-toi."
     },
     "alt": {
-      "nextRace": "Coureur sur un sentier de montagne",
-      "about": "Groupe d’amis en randonnée au pied de sommets rocheux",
-      "volunteer": "Bénévoles qui préparent le ravitaillement",
-      "find": "Randonneuse sur un sentier dans une vallée de montagne"
+      "nextRace": "Coureurs sur un sentier",
+      "about": "Sommets enneigés à Saas-Fee, en Valais",
+      "volunteer": "Départ d'une course, encadré par l'équipe d'organisation",
+      "find": "Coureuses sur un sentier en forêt"
     }
   },
   "countdown": {
@@ -78,13 +83,13 @@
   "course": {
     "details": "Voir les détails de la course",
     "past": "Édition passée",
-    "dateTbc": "Date à confirmer",
     "routes": "Parcours :",
     "loops": "Boucles de {km}",
     "moreInfoSoon": "Plus d'informations sur cette course bientôt.",
     "backToAll": "← Toutes les courses",
     "statusOpen": "Inscriptions ouvertes",
-    "statusClosed": "Inscriptions fermées"
+    "statusFull": "Complet",
+    "provisionalDate": "date provisoire"
   },
   "carousel": {
     "label": "Nos courses",
@@ -111,23 +116,12 @@
     ],
     "valuesTitle": "Nos valeurs",
     "values": {
-      "local": {
-        "title": "Soutien aux courses locales",
-        "text": "Donner de la visibilité aux organisateurs et aux clubs du Valais."
-      },
-      "complement": {
-        "title": "Complémentarité",
-        "text": "Une alternative aux grands circuits, pas une opposition."
-      },
-      "loyalty": {
-        "title": "Fidélité",
-        "text": "Récompenser les coureurs qui participent régulièrement."
-      },
-      "mountain": {
-        "title": "Passion de la montagne",
-        "text": "Respecter la nature et l'esprit convivial du trail."
-      }
-    }
+      "localRaces": "Derrière chaque petite course, il y a un club, un village et des passionnés qui donnent de leur temps. Nous voulons les faire connaître et leur amener des coureurs, en complément des grands circuits comme l'UTMB. Parce qu'un Valais qui court, c'est d'abord un Valais qui fait vivre ses courses.",
+      "fun": "Ici, on peut viser la victoire ou simplement s'arrêter pour admirer la vue. Ce qui compte, c'est le sourire à l'arrivée, l'ambiance du ravitaillement et l'envie de revenir l'année suivante.",
+      "community": "Coureurs, bénévoles, organisateurs et supporters : une course, c'est une histoire que l'on écrit ensemble. {site} crée des liens entre celles et ceux qui partagent la même passion, et récompense les coureurs fidèles qui reviennent saison après saison.",
+      "bibs": "Courir en montagne ne devrait pas être un luxe. Nous encourageons des dossards à des prix raisonnables, et notre programme fidélité veut offrir des avantages à celles et ceux qui courent souvent près de chez eux."
+    },
+    "valuesIntro": "Quatre idées simples guident {site} : soutenir les courses d'ici, courir avec plaisir, se retrouver et rester accessible à tous."
   },
   "contact": {
     "title": "Contact",
@@ -156,7 +150,9 @@
     "linksLabel": "Liens du pied de page",
     "navigation": "Navigation",
     "follow": "Nous suivre",
-    "join": "Rejoindre le mouvement"
+    "join": "Rejoindre le mouvement",
+    "credits": "Crédits photos et vidéos :",
+    "adapted": "recadré"
   },
   "partnersPage": {
     "title": "Partenaires",
@@ -266,5 +262,23 @@
     "mismatch": "Les mots de passe ne correspondent pas.",
     "termsRequired": "Merci d'accepter les conditions d'utilisation.",
     "comingSoon": "La connexion sera bientôt disponible."
+  },
+  "distances": {
+    "decouverte": "0-20 km",
+    "trail": "20-50 km",
+    "longue-distance": "50-100 km",
+    "ultra": "100 km et plus"
+  },
+  "photosPage": {
+    "title": "Photos",
+    "intro": "Bientôt, les photos des courses",
+    "enlarge": "Agrandir : {name}",
+    "close": "Fermer",
+    "previous": "Photo précédente",
+    "next": "Photo suivante"
+  },
+  "newsPage": {
+    "title": "News",
+    "intro": "Les actualités arrivent bientôt"
   }
 }

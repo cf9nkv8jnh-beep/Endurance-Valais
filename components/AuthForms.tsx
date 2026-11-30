@@ -57,7 +57,7 @@ export default function AuthForms({ labels }: { labels: Labels }) {
 
   const tabClass = (active: boolean) =>
     `flex-1 border-b-2 pb-3 text-xs uppercase tracking-[0.2em] transition ${
-      active ? "border-black font-semibold text-black" : "border-gray-200 font-light text-gray-500 hover:text-black"
+      active ? "border-black font-bold text-black" : "border-gray-200 text-gray-500 hover:text-black"
     }`;
 
   return (
@@ -134,7 +134,7 @@ export default function AuthForms({ labels }: { labels: Labels }) {
 }
 
 const inputClass =
-  "mt-2 w-full rounded-md border bg-white px-4 py-3 font-light outline-none transition-colors duration-200 focus:border-black aria-[invalid=true]:border-rouge";
+  "mt-2 w-full rounded-md border bg-white px-4 py-3 outline-none transition-colors duration-200 focus:border-black aria-[invalid=true]:border-rouge";
 
 /** Champ texte avec libellé et message d'erreur. */
 function Field({

@@ -31,7 +31,7 @@ export default function AccountCta({
       <div className="flex items-center">
         <Reveal className="section-y w-full max-w-xl px-6 md:px-12 lg:px-16">
           <h2 className="titre-section mb-6">{labels.title}</h2>
-          <p className="mb-10 text-lg font-light">{labels.text}</p>
+          <p className="mb-10 text-lg">{labels.text}</p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <Link href={signUpHref} className="btn btn-blanc">

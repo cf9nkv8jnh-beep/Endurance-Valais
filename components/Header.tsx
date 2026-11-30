@@ -5,38 +5,39 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type FocusEvent } from "react";
 import { ChevronDown, Menu, UserRound, X } from "lucide-react";
 import Logo from "@/components/Logo";
+import SiteName from "@/components/SiteName";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { localePath, t, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { PATHS, SITE } from "@/data/site";
 
-type NavLink = { label: string; href: string };
 type MenuId = "courses" | "information" | "about";
+
+/** Ligne d'un menu déroulant : un lien, ou un petit intitulé de groupe (sans `href`). */
+type MenuEntry = { label: string; href?: string };
 
 /**
  * Un onglet de la barre : soit un lien direct, soit un menu déroulant.
- * - `links` : petit menu déroulant (liste de liens) ;
- * - `columns` : grand menu sur toute la largeur (méga-menu « Courses ») ;
- * - `href` + menu : l'onglet est aussi un lien (ex. « À propos » → page À propos).
+ * `href` sur un menu : l'onglet est aussi un lien (ex. « À propos » → page À propos).
  */
 type NavItem =
   | { kind: "link"; label: string; href: string }
-  | { kind: "menu"; id: MenuId; label: string; href?: string; links?: NavLink[]; columns?: { title: string; links: NavLink[] }[] };
+  | { kind: "menu"; id: MenuId; label: string; href?: string; entries: MenuEntry[] };
 
 type Props = {
   lang: Locale;
   nav: Dictionary["nav"];
-  categories: { id: string; label: string }[];
-  locations: { slug: string; name: string }[];
+  /** Distances du menu « Courses » (générées depuis data/courses.ts). */
+  distances: { id: string; label: string }[];
 };
 
 // Texte fin en majuscules + léger soulignement au survol
 const tabClass =
-  "relative flex items-center gap-1 py-2 text-xs font-light uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:text-gris-survol after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-white after:transition-transform hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100";
+  "relative flex items-center gap-1 whitespace-nowrap py-2 text-sm font-bold uppercase tracking-[0.05em] text-white transition-colors xl:text-[17px] 2xl:text-lg 2xl:tracking-[0.12em] duration-200 hover:text-gris-survol after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-white after:transition-transform hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100";
 
 // Liens des menus déroulants et du menu burger : gris clair au survol, soulignement conservé
 const dropLinkClass =
-  "text-sm font-light text-white/90 transition-colors duration-200 hover:text-gris-survol hover:underline hover:underline-offset-4";
+  "text-sm text-white/90 transition-colors duration-200 hover:text-gris-survol hover:underline hover:underline-offset-4";
 
 // Icônes et liens simples de la barre (logo, compte, burger)
 const iconLinkClass = "text-white transition-colors duration-200 hover:text-gris-survol";
@@ -49,7 +50,7 @@ const subscribeToScroll = (onChange: () => void) => {
 };
 const isScrolled = () => window.scrollY > SCROLL_SOLID_PX;
 
-export default function Header({ lang, nav, categories, locations }: Props) {
+export default function Header({ lang, nav, distances }: Props) {
   const [open, setOpen] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MenuId | null>(null);
@@ -69,16 +70,10 @@ export default function Header({ lang, nav, categories, locations }: Props) {
       kind: "menu",
       id: "courses",
       label: nav.courses,
-      columns: [
-        { title: nav.allCourses, links: [{ label: nav.seeAllCourses, href: href(PATHS.courses) }] },
-        {
-          title: nav.byType,
-          links: categories.map((c) => ({ label: c.label, href: `${href(PATHS.courses)}?type=${c.id}` })),
-        },
-        {
-          title: nav.byLocation,
-          links: locations.map((l) => ({ label: l.name, href: `${href(PATHS.courses)}?lieu=${l.slug}` })),
-        },
+      entries: [
+        { label: nav.seeAllCourses, href: href(PATHS.courses) },
+        { label: nav.byDistance },
+        ...distances.map((d) => ({ label: d.label, href: `${href(PATHS.courses)}?type=${d.id}` })),
       ],
     },
     {
@@ -86,16 +81,20 @@ export default function Header({ lang, nav, categories, locations }: Props) {
       id: "information",
       label: nav.information,
       // Ajoute ici d'autres liens d'information (règlement, FAQ…)
-      links: [{ label: nav.loyalty, href: href(PATHS.loyalty) }],
+      entries: [
+        { label: nav.loyalty, href: href(PATHS.loyalty) },
+        { label: nav.photos, href: href(PATHS.photos) },
+        { label: nav.news, href: href(PATHS.news) },
+      ],
     },
     {
       kind: "menu",
       id: "about",
       label: nav.about,
       href: href(PATHS.about),
-      links: [
+      entries: [
         { label: nav.ourValues, href: href(PATHS.values) },
-        { label: nav.partners, href: href(PATHS.partners) },
+        { label: nav.whoWeAre, href: href(PATHS.story) },
       ],
     },
     { kind: "link", label: nav.volunteers, href: href(PATHS.volunteers) },
@@ -136,20 +135,20 @@ export default function Header({ lang, nav, categories, locations }: Props) {
         solid ? "bg-black" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6 md:px-10">
+      <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-4 px-6 md:px-10 lg:px-6 2xl:px-10">
         {/* Logo */}
         <Link
           href={href(PATHS.home)}
           onClick={closeAll}
           aria-label={t(nav.homeLink, { site: SITE.name })}
-          className={`flex shrink-0 items-center gap-3 ${iconLinkClass}`}
+          className={`flex shrink-0 items-center gap-2 ${iconLinkClass}`}
         >
-          <Logo />
-          <span className="text-xs font-light uppercase tracking-[0.2em] sm:text-sm sm:tracking-[0.25em]">{SITE.name}</span>
+          <Logo className="h-8 text-rouge" />
+          <SiteName className="text-lg" />
         </Link>
 
         {/* Onglets (ordinateur) */}
-        <nav aria-label={nav.mainNav} className="hidden h-full items-center gap-8 lg:flex xl:gap-10">
+        <nav aria-label={nav.mainNav} className="hidden h-full items-center gap-4 lg:flex xl:gap-6 2xl:gap-9">
           {items.map((item) =>
             item.kind === "link" ? (
               <Link key={item.href} href={item.href} className={tabClass}>
@@ -158,44 +157,26 @@ export default function Header({ lang, nav, categories, locations }: Props) {
             ) : (
               <div
                 key={item.id}
-                className={`flex h-full items-center ${item.columns ? "" : "relative"}`}
+                className="relative flex h-full items-center"
                 {...hoverProps(item.id)}
               >
                 <MenuTrigger item={item} open={open === item.id} onToggle={() => setOpen((o) => (o === item.id ? null : item.id))} onNavigate={closeAll} />
 
-                {open === item.id && item.columns && (
-                  // Méga-menu sur toute la largeur
-                  <div id={`menu-${item.id}`} className="motif-sombre absolute inset-x-0 top-full border-t border-white/10 bg-gris-menu shadow-lg">
-                    <div className="mx-auto grid max-w-7xl grid-cols-3 gap-12 px-10 py-12">
-                      {item.columns.map((col, i) => (
-                        <div key={col.title} className={i > 0 ? "border-l border-white/15 pl-12" : ""}>
-                          <h2 className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-white/80">{col.title}</h2>
-                          <ul className="space-y-3">
-                            {col.links.map((l) => (
-                              <li key={l.href}>
-                                <Link href={l.href} onClick={closeAll} className={dropLinkClass}>
-                                  {l.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {open === item.id && item.links && (
+                {open === item.id && (
                   // Petit menu déroulant
                   <ul
                     id={`menu-${item.id}`}
                     className="motif-sombre absolute left-1/2 top-full w-56 -translate-x-1/2 divide-y divide-white/15 bg-gris-menu px-6 py-2 shadow-lg"
                   >
-                    {item.links.map((l) => (
-                      <li key={l.href}>
-                        <Link href={l.href} onClick={closeAll} className={`block py-3 ${dropLinkClass}`}>
-                          {l.label}
-                        </Link>
+                    {item.entries.map((e) => (
+                      <li key={e.href ?? e.label}>
+                        {e.href ? (
+                          <Link href={e.href} onClick={closeAll} className={`block py-3 ${dropLinkClass}`}>
+                            {e.label}
+                          </Link>
+                        ) : (
+                          <span className="block pb-2 pt-4 text-sm text-white/60">{e.label}</span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -238,7 +219,7 @@ export default function Header({ lang, nav, categories, locations }: Props) {
           aria-label={nav.mobileNav}
           className="motif-sombre relative max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-gris-menu px-6 pb-8 pt-2 lg:hidden"
         >
-          <ul className="divide-y divide-white/15 text-sm font-light uppercase tracking-[0.2em]">
+          <ul className="divide-y divide-white/15 text-[17px] font-bold uppercase tracking-[0.2em]">
             {items.map((item) =>
               item.kind === "link" ? (
                 <li key={item.href}>
@@ -262,22 +243,19 @@ export default function Header({ lang, nav, categories, locations }: Props) {
                     />
                   </button>
                   {mobileSection === item.id && (
-                    <div className="space-y-6 pb-6 pl-4 normal-case tracking-normal">
-                      {(item.columns ?? [{ title: "", links: item.links ?? [] }]).map((col) => (
-                        <div key={col.title || item.id}>
-                          {col.title && <p className="mb-2 text-xs uppercase tracking-[0.2em] text-white/80">{col.title}</p>}
-                          <ul>
-                            {col.links.map((l) => (
-                              <li key={l.href}>
-                                <Link href={l.href} onClick={closeAll} className="block py-2 text-base font-light text-white/90 transition-colors duration-200 hover:text-gris-survol">
-                                  {l.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                    <ul className="pb-6 pl-4 font-normal normal-case tracking-normal">
+                      {item.entries.map((e) => (
+                        <li key={e.href ?? e.label}>
+                          {e.href ? (
+                            <Link href={e.href} onClick={closeAll} className="block py-2 text-base text-white/90 transition-colors duration-200 hover:text-gris-survol">
+                              {e.label}
+                            </Link>
+                          ) : (
+                            <span className="block pb-1 pt-4 text-base text-white/60">{e.label}</span>
+                          )}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   )}
                 </li>
               ),

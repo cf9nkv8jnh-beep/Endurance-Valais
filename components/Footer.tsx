@@ -1,8 +1,14 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
+import SiteName from "@/components/SiteName";
 import { localePath } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { courses } from "@/data/courses";
+import { HERO_SLIDES } from "@/data/hero";
 import { PATHS, SITE } from "@/data/site";
+
+/** Crédits des photos et vidéos qui demandent une attribution. */
+const CREDITS = [...courses, ...HERO_SLIDES].flatMap((x) => (x.credit ? [x.credit] : []));
 
 export default async function Footer() {
   const [lang, dict] = await Promise.all([getLocale(), getDictionary()]);
@@ -23,16 +29,16 @@ export default async function Footer() {
         <div>
           <Link
             href={href(PATHS.home)}
-            className="flex items-center gap-3 font-bold uppercase tracking-widest text-white"
+            className="flex items-center gap-3"
           >
-            <Logo className="h-6 w-6" />
-            {SITE.name}
+            <Logo className="h-8 text-rouge" />
+            <SiteName className="text-xl" />
           </Link>
           <p className="mt-4 max-w-xs text-sm">{dict.footer.tagline}</p>
         </div>
 
         <nav aria-label={dict.footer.linksLabel}>
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
             {dict.footer.navigation}
           </h2>
           <ul className="grid grid-cols-2 gap-2 text-sm">
@@ -47,7 +53,7 @@ export default async function Footer() {
         </nav>
 
         <div>
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">
+          <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
             {dict.footer.follow}
           </h2>
           <ul className="space-y-2 text-sm">
@@ -70,6 +76,24 @@ export default async function Footer() {
         </div>
       </div>
 
+      {CREDITS.length > 0 && (
+        <p className="mx-auto max-w-7xl px-6 pb-6 text-[11px] leading-relaxed text-gray-500 md:px-10">
+          {dict.footer.credits}{" "}
+          {CREDITS.map((c, i) => (
+            <span key={c.title}>
+              {i > 0 && " · "}
+              <a href={c.source} target="_blank" rel="noreferrer" className="underline hover:text-white">
+                {c.title}
+              </a>
+              , {c.author},{" "}
+              <a href={c.licenseUrl} target="_blank" rel="noreferrer" className="underline hover:text-white">
+                {c.license}
+              </a>{" "}
+              ({dict.footer.adapted})
+            </span>
+          ))}
+        </p>
+      )}
       <p className="border-t border-white/10 py-6 text-center text-xs">© {SITE.name}</p>
     </footer>
   );

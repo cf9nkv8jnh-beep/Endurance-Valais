@@ -8,9 +8,7 @@
     "homeLink": "{site}, Startseite",
     "home": "Startseite",
     "courses": "Läufe",
-    "allCourses": "Alle Läufe",
     "seeAllCourses": "Alle Läufe ansehen",
-    "byType": "Läufe nach Typ",
     "byLocation": "Läufe nach Ort",
     "volunteers": "Freiwillige",
     "about": "Über uns",
@@ -23,7 +21,11 @@
     "closeMenu": "Menü schliessen",
     "loyalty": "Treueprogramm",
     "information": "Informationen",
-    "account": "Mein Konto"
+    "account": "Mein Konto",
+    "byDistance": "Läufe nach Distanz",
+    "whoWeAre": "Wer wir sind",
+    "photos": "Fotos",
+    "news": "News"
   },
   "categories": {
     "decouverte": "0-20 km · Einsteiger",
@@ -43,23 +45,26 @@
     "about": {
       "kicker": "Über uns",
       "title": "Lokal laufen, gemeinsam",
-      "button": "Das Projekt entdecken"
+      "button": "Das Projekt entdecken",
+      "details": "Das Projekt, das die lokalen Läufe im Wallis lebendig hält."
     },
     "volunteer": {
       "kicker": "Freiwillige werden",
       "title": "Erlebe den Lauf von der anderen Seite",
-      "button": "Ich mache mit"
+      "button": "Ich mache mit",
+      "details": "Ohne Freiwillige kein Start: Werde Teil eines Lauf-Teams."
     },
     "find": {
       "kicker": "Finde deinen nächsten Lauf",
       "title": "{n} Läufe im ganzen Wallis",
-      "button": "Alle Läufe ansehen"
+      "button": "Alle Läufe ansehen",
+      "details": "Wähle deine Distanz, deinen Ort und leg los."
     },
     "alt": {
-      "nextRace": "Läufer auf einem Bergweg",
-      "about": "Gruppe von Freunden beim Wandern vor Felsgipfeln",
-      "volunteer": "Freiwillige bereiten die Verpflegung vor",
-      "find": "Wanderin auf einem Weg in einem Bergtal"
+      "nextRace": "Läufer auf einem Pfad",
+      "about": "Verschneite Gipfel in Saas-Fee, Wallis",
+      "volunteer": "Start eines Laufs, begleitet vom Organisationsteam",
+      "find": "Läuferinnen auf einem Waldpfad"
     }
   },
   "countdown": {
@@ -78,13 +83,13 @@
   "course": {
     "details": "Details zum Lauf ansehen",
     "past": "Vergangene Ausgabe",
-    "dateTbc": "Datum folgt",
     "routes": "Strecken:",
     "loops": "Runden von {km}",
     "moreInfoSoon": "Weitere Informationen zu diesem Lauf folgen bald.",
     "backToAll": "← Alle Läufe",
     "statusOpen": "Anmeldung offen",
-    "statusClosed": "Anmeldung geschlossen"
+    "statusFull": "Ausgebucht",
+    "provisionalDate": "provisorisches Datum"
   },
   "carousel": {
     "label": "Unsere Läufe",
@@ -111,23 +116,12 @@
     ],
     "valuesTitle": "Unsere Werte",
     "values": {
-      "local": {
-        "title": "Unterstützung lokaler Läufe",
-        "text": "Den Veranstaltern und Vereinen des Wallis Sichtbarkeit geben."
-      },
-      "complement": {
-        "title": "Ergänzung",
-        "text": "Eine Alternative zu den grossen Serien, kein Gegensatz."
-      },
-      "loyalty": {
-        "title": "Treue",
-        "text": "Läuferinnen und Läufer belohnen, die regelmässig teilnehmen."
-      },
-      "mountain": {
-        "title": "Leidenschaft für die Berge",
-        "text": "Die Natur und den geselligen Geist des Trailrunnings respektieren."
-      }
-    }
+      "localRaces": "Hinter jedem kleinen Lauf stehen ein Verein, ein Dorf und begeisterte Menschen, die ihre Zeit schenken. Wir möchten diese Läufe bekannter machen und ihnen Läuferinnen und Läufer bringen – als Ergänzung zu grossen Serien wie dem UTMB. Denn ein Wallis, das läuft, ist vor allem ein Wallis, das seine Läufe lebendig hält.",
+      "fun": "Hier kannst du um den Sieg laufen oder einfach anhalten und die Aussicht geniessen. Was zählt, sind das Lächeln im Ziel, die Stimmung am Verpflegungsposten und die Lust, im nächsten Jahr wiederzukommen.",
+      "community": "Laufende, Freiwillige, Organisierende und Fans: Ein Lauf ist eine Geschichte, die wir gemeinsam schreiben. {site} verbindet Menschen mit derselben Leidenschaft und belohnt alle, die Saison für Saison wiederkommen.",
+      "bibs": "In den Bergen zu laufen, sollte kein Luxus sein. Wir setzen uns für Startnummern zu fairen Preisen ein, und unser Treueprogramm soll jenen Vorteile bieten, die oft in ihrer Nähe laufen."
+    },
+    "valuesIntro": "Vier einfache Ideen leiten {site}: die Läufe von hier unterstützen, mit Freude laufen, zusammenkommen und für alle zugänglich bleiben."
   },
   "contact": {
     "title": "Kontakt",
@@ -156,7 +150,9 @@
     "linksLabel": "Links in der Fusszeile",
     "navigation": "Navigation",
     "follow": "Folge uns",
-    "join": "Der Bewegung beitreten"
+    "join": "Der Bewegung beitreten",
+    "credits": "Foto- und Videonachweise:",
+    "adapted": "zugeschnitten"
   },
   "partnersPage": {
     "title": "Partner",
@@ -266,5 +262,23 @@
     "mismatch": "Die Passwörter stimmen nicht überein.",
     "termsRequired": "Bitte akzeptiere die Nutzungsbedingungen.",
     "comingSoon": "Die Anmeldung ist bald verfügbar."
+  },
+  "distances": {
+    "decouverte": "0-20 km",
+    "trail": "20-50 km",
+    "longue-distance": "50-100 km",
+    "ultra": "100 km und mehr"
+  },
+  "photosPage": {
+    "title": "Fotos",
+    "intro": "Bald: die Fotos der Läufe",
+    "enlarge": "Vergrössern: {name}",
+    "close": "Schliessen",
+    "previous": "Vorheriges Foto",
+    "next": "Nächstes Foto"
+  },
+  "newsPage": {
+    "title": "News",
+    "intro": "Neuigkeiten folgen bald"
   }
 }

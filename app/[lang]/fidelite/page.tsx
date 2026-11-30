@@ -24,7 +24,7 @@ function earlyAccessLabel(level: LoyaltyLevel, text: LoyaltyText) {
   return h > 48 && h % 24 === 0 ? t(text.earlyDays, { n: h / 24 }) : t(text.earlyHours, { n: h });
 }
 
-const sectionTitle = "mb-3 text-2xl md:text-3xl";
+const sectionTitle = "mb-3 text-3xl md:text-4xl";
 
 export default async function LoyaltyPage() {
   const [lang, dict] = await Promise.all([getLocale(), getDictionary()]);
@@ -35,9 +35,9 @@ export default async function LoyaltyPage() {
     <main className="motif bg-white text-black">
       {/* 1. Introduction */}
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center">
-        <p className="mb-4 text-xs uppercase tracking-[0.3em] text-rouge">{dict.nav.about}</p>
-        <h1 className="mb-8 text-3xl uppercase md:text-5xl">{text.title}</h1>
-        <p className="text-lg font-light leading-relaxed text-gray-700">{text.intro}</p>
+        <p className="mb-4 text-xs uppercase tracking-[0.3em] text-gray-500">{dict.nav.about}</p>
+        <h1 className="mb-8 text-4xl md:text-6xl">{text.title}</h1>
+        <p className="text-lg leading-relaxed text-gray-700">{text.intro}</p>
         <p className="mt-6 text-xs text-gray-500">{text.provisional}</p>
       </section>
 
@@ -51,11 +51,11 @@ export default async function LoyaltyPage() {
           <ul className="mb-6 grid gap-px overflow-hidden rounded-carte border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(LOYALTY.pointsPerFinish).map(([category, points]) => (
               <li key={category} className="bg-white p-6">
-                <p className="text-4xl font-semibold tabular-nums">{points}</p>
+                <p className="text-4xl font-bold tabular-nums">{points}</p>
                 <p className="mb-3 text-[10px] uppercase tracking-[0.2em] text-gray-500">
                   {text.pointsUnit}
                 </p>
-                <p className="text-sm font-medium">{categoryLabel(category)}</p>
+                <p className="text-sm">{categoryLabel(category)}</p>
               </li>
             ))}
           </ul>
@@ -67,10 +67,10 @@ export default async function LoyaltyPage() {
               { icon: Compass, points: LOYALTY.discoveryBonus, ...text.discovery },
             ].map(({ icon: Icon, points, title, text: body }) => (
               <li key={title} className="flex gap-5 rounded-carte border border-gray-200 bg-white p-6">
-                <Icon aria-hidden strokeWidth={1.25} className="h-8 w-8 shrink-0 text-rouge" />
+                <Icon aria-hidden strokeWidth={1.25} className="h-8 w-8 shrink-0 text-black" />
                 <div>
-                  <p className="font-semibold">
-                    {title} <span className="ml-2 text-rouge">{t(text.plusPoints, { n: points })}</span>
+                  <p className="font-bold">
+                    {title} <span className="ml-2">{t(text.plusPoints, { n: points })}</span>
                   </p>
                   <p className="mt-1 text-sm text-gray-600">{body}</p>
                 </div>
@@ -91,17 +91,17 @@ export default async function LoyaltyPage() {
               return (
                 <li
                   key={level.id}
-                  className={`flex flex-col rounded-carte border bg-white p-8 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${top ? "border-rouge" : "border-gray-200"}`}
+                  className={`flex flex-col rounded-carte border bg-white p-8 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${top ? "border-black" : "border-gray-200"}`}
                 >
                   <Award
                     aria-hidden
                     strokeWidth={1.25}
-                    className={`mb-6 h-9 w-9 ${top ? "text-rouge" : "text-gray-400"}`}
+                    className={`mb-6 h-9 w-9 ${top ? "text-black" : "text-gray-400"}`}
                   />
                   <p className="text-[10px] uppercase tracking-[0.2em] text-gray-500">
                     {t(text.fromPoints, { n: level.minPoints })}
                   </p>
-                  <h3 className="mb-3 mt-1 text-xl uppercase">{levelText.name}</h3>
+                  <h3 className="mb-3 mt-1 text-2xl">{levelText.name}</h3>
                   <p className="mb-6 text-sm text-gray-600">{levelText.text}</p>
 
                   {/* Avantages du niveau */}
@@ -137,7 +137,7 @@ export default async function LoyaltyPage() {
                 {/* Du niveau le plus haut au plus bas : celui qui s'inscrit le plus tôt en premier */}
                 {[...LOYALTY.levels].reverse().map((level) => (
                   <tr key={level.id} className="border-b border-gray-200">
-                    <th scope="row" className="py-4 pr-4 font-semibold">{text.levels[level.id].name}</th>
+                    <th scope="row" className="py-4 pr-4 font-bold">{text.levels[level.id].name}</th>
                     <td className="py-4 pr-4">{earlyAccessLabel(level, text)}</td>
                     <td className="py-4 pr-4"><YesNo ok={level.reducedPrice} text={text} /></td>
                     <td className="py-4"><YesNo ok={level.statusOnBib} text={text} /></td>
@@ -153,15 +153,15 @@ export default async function LoyaltyPage() {
       <section className="border-t border-gray-200 bg-black py-20 text-white">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className={`${sectionTitle} text-gray-400`}>{text.challengeTitle}</h2>
-          <p className="my-6 inline-block border border-white px-6 py-3 text-2xl font-light uppercase tracking-[0.3em] md:text-3xl">
+          <p className="my-6 inline-block border border-white px-6 py-3 text-2xl font-bold uppercase tracking-[0.3em] md:text-3xl">
             {text.challengeBadge}
           </p>
-          <p className="text-lg font-light text-gray-300">
+          <p className="text-lg text-gray-300">
             {t(text.challengeText, { n: LOYALTY.valaisChallengeCourses })}
           </p>
           <Link
             href={localePath(lang, PATHS.courses)}
-            className="btn btn-rouge mt-10"
+            className="btn btn-clair mt-10"
           >
             {text.cta}
           </Link>
@@ -176,7 +176,7 @@ function Perk({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
     <li className={`flex items-start gap-2 ${ok ? "" : "text-gray-400 line-through decoration-gray-300"}`}>
       {ok ? (
-        <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-rouge" />
+        <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-black" />
       ) : (
         <Minus aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
       )}
@@ -188,7 +188,7 @@ function Perk({ ok, children }: { ok: boolean; children: React.ReactNode }) {
 function YesNo({ ok, text }: { ok: boolean; text: LoyaltyText }) {
   return ok ? (
     <span className="inline-flex items-center gap-1.5">
-      <Check aria-hidden className="h-4 w-4 text-rouge" />
+      <Check aria-hidden className="h-4 w-4 text-black" />
       {text.yes}
     </span>
   ) : (

@@ -49,7 +49,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 p-2 text-xs font-light uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:text-gris-survol"
+        className="flex items-center gap-1 p-2 text-xs uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:text-gris-survol"
       >
         {lang}
         <ChevronDown
@@ -67,7 +67,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
                 type="button"
                 lang={l}
                 onClick={() => choose(l)}
-                className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm font-light transition-colors duration-200 hover:text-gris-survol hover:underline hover:underline-offset-4"
+                className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm transition-colors duration-200 hover:text-gris-survol hover:underline hover:underline-offset-4"
               >
                 {localeNames[l]}
                 {l === lang && <Check aria-hidden className="h-4 w-4" strokeWidth={1.5} />}

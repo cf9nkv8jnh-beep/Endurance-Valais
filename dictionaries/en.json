@@ -8,9 +8,7 @@
     "homeLink": "{site}, home",
     "home": "Home",
     "courses": "Races",
-    "allCourses": "All races",
     "seeAllCourses": "View all races",
-    "byType": "Races by type",
     "byLocation": "Races by location",
     "volunteers": "Volunteers",
     "about": "About",
@@ -23,7 +21,11 @@
     "closeMenu": "Close menu",
     "loyalty": "Loyalty programme",
     "information": "Information",
-    "account": "My account"
+    "account": "My account",
+    "byDistance": "Races by distance",
+    "whoWeAre": "Who we are",
+    "photos": "Photos",
+    "news": "News"
   },
   "categories": {
     "decouverte": "0-20 km · Discovery",
@@ -43,23 +45,26 @@
     "about": {
       "kicker": "About us",
       "title": "Run local, together",
-      "button": "Discover the project"
+      "button": "Discover the project",
+      "details": "The project that keeps the local races of Valais alive."
     },
     "volunteer": {
       "kicker": "Become a volunteer",
       "title": "Live the race from the other side",
-      "button": "Count me in"
+      "button": "Count me in",
+      "details": "No volunteers, no start line: join a race team."
     },
     "find": {
       "kicker": "Find your next race",
       "title": "{n} races across Valais",
-      "button": "View all races"
+      "button": "View all races",
+      "details": "Choose your distance, your place, and go."
     },
     "alt": {
-      "nextRace": "Runner on a mountain trail",
-      "about": "Group of friends hiking below rocky peaks",
-      "volunteer": "Volunteers preparing the aid station",
-      "find": "Hiker on a path in a mountain valley"
+      "nextRace": "Runners on a trail",
+      "about": "Snowy peaks in Saas-Fee, Valais",
+      "volunteer": "Race start, supervised by the event team",
+      "find": "Runners on a forest trail"
     }
   },
   "countdown": {
@@ -78,13 +83,13 @@
   "course": {
     "details": "View race details",
     "past": "Past edition",
-    "dateTbc": "Date to be confirmed",
     "routes": "Routes:",
     "loops": "Loops of {km}",
     "moreInfoSoon": "More information about this race coming soon.",
     "backToAll": "← All races",
     "statusOpen": "Registration open",
-    "statusClosed": "Registration closed"
+    "statusFull": "Full",
+    "provisionalDate": "provisional date"
   },
   "carousel": {
     "label": "Our races",
@@ -111,23 +116,12 @@
     ],
     "valuesTitle": "Our values",
     "values": {
-      "local": {
-        "title": "Supporting local races",
-        "text": "Giving visibility to the organisers and clubs of Valais."
-      },
-      "complement": {
-        "title": "Complementarity",
-        "text": "An alternative to the major circuits, not an opposition."
-      },
-      "loyalty": {
-        "title": "Loyalty",
-        "text": "Rewarding runners who take part regularly."
-      },
-      "mountain": {
-        "title": "Passion for the mountains",
-        "text": "Respecting nature and the friendly spirit of trail running."
-      }
-    }
+      "localRaces": "Behind every small race there is a club, a village and passionate people who give their time. We want to make these races better known and bring them runners, as a complement to major circuits such as UTMB. Because a Valais that runs is first and foremost a Valais that keeps its races alive.",
+      "fun": "Here you can chase the win or simply stop to enjoy the view. What matters is the smile at the finish, the atmosphere at the aid station and the wish to come back next year.",
+      "community": "Runners, volunteers, organisers and supporters: a race is a story we write together. {site} connects people who share the same passion, and rewards the loyal runners who return season after season.",
+      "bibs": "Running in the mountains should not be a luxury. We encourage fairly priced bibs, and our loyalty programme aims to offer perks to those who often run close to home."
+    },
+    "valuesIntro": "Four simple ideas guide {site}: supporting local races, running for fun, coming together and staying open to everyone."
   },
   "contact": {
     "title": "Contact",
@@ -156,7 +150,9 @@
     "linksLabel": "Footer links",
     "navigation": "Navigation",
     "follow": "Follow us",
-    "join": "Join the movement"
+    "join": "Join the movement",
+    "credits": "Photo and video credits:",
+    "adapted": "cropped"
   },
   "partnersPage": {
     "title": "Partners",
@@ -266,5 +262,23 @@
     "mismatch": "The passwords do not match.",
     "termsRequired": "Please accept the terms of use.",
     "comingSoon": "Sign-in will be available soon."
+  },
+  "distances": {
+    "decouverte": "0-20 km",
+    "trail": "20-50 km",
+    "longue-distance": "50-100 km",
+    "ultra": "100 km and more"
+  },
+  "photosPage": {
+    "title": "Photos",
+    "intro": "Race photos coming soon",
+    "enlarge": "Enlarge: {name}",
+    "close": "Close",
+    "previous": "Previous photo",
+    "next": "Next photo"
+  },
+  "newsPage": {
+    "title": "News",
+    "intro": "News coming soon"
   }
 }

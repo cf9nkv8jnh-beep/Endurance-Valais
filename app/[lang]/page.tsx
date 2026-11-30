@@ -14,22 +14,23 @@ import { getToday } from "@/lib/today";
 
 export default async function Home() {
   const [lang, dict, today] = await Promise.all([getLocale(), getDictionary(), getToday()]);
-  const summarize = (c: Course) => toSummary(c, { today, lang, dateTbc: dict.course.dateTbc });
+  const summarize = (c: Course) => toSummary(c, { today, lang, provisionalLabel: dict.course.provisionalDate });
   const list = sortCourses(courses, today).map(summarize);
   const cardLabels = {
     details: dict.course.details,
     statusOpen: dict.course.statusOpen,
-    statusClosed: dict.course.statusClosed,
+    statusFull: dict.course.statusFull,
   };
   const accountHref = localePath(lang, PATHS.account);
 
-  // Diapositives du grand carrousel (photos : data/hero.ts, textes : dictionaries « hero »)
+  // Diapositives du grand carrousel (vidéos : data/hero.ts, textes : dictionaries « hero »)
   const featured = summarize(featuredCourse(today));
-  const slideContent: Record<HeroSlideId, Omit<HeroSlide, "id" | "photo" | "alt">> = {
+  const slideContent: Record<HeroSlideId, Omit<HeroSlide, "id" | "video" | "poster" | "alt">> = {
     nextRace: {
       kicker: dict.hero.nextRace.kicker,
       title: featured.name,
       details: `${featured.dateLabel} · ${featured.place}`,
+      note: featured.provisional,
       button: dict.course.details,
       href: featured.href,
     },
@@ -37,39 +38,37 @@ export default async function Home() {
     volunteer: { ...dict.hero.volunteer, href: localePath(lang, PATHS.volunteers) },
     find: { ...dict.hero.find, title: t(dict.hero.find.title, { n: courses.length }), href: localePath(lang, PATHS.courses) },
   };
-  const heroSlides: HeroSlide[] = HERO_SLIDES.map((s) => ({ ...s, alt: dict.hero.alt[s.id], ...slideContent[s.id] }));
+  const heroSlides: HeroSlide[] = HERO_SLIDES.map((s) => ({ id: s.id, video: s.video, poster: s.poster, alt: dict.hero.alt[s.id], ...slideContent[s.id] }));
 
   return (
     <main>
       {/* Titre de la page pour les lecteurs d'écran (visible dans la barre de navigation) */}
       <h1 className="sr-only">{SITE.name}</h1>
 
-      {/* 1. Grand carrousel de photos */}
+      {/* 1. Grand carrousel de vidéos */}
       <HeroCarousel slides={heroSlides} labels={dict.hero} />
 
-      {/* 2. Compte à rebours (courses à venir avec une date exacte) */}
-      <Countdown courses={list.filter((c) => c.date && !c.past)} labels={dict.countdown} />
+      {/* 2. Compte à rebours (courses à venir) */}
+      <Countdown courses={list.filter((c) => !c.past)} labels={dict.countdown} />
 
       {/* 3. Carrousel des courses */}
       <section className="section-y motif bg-gray-50 text-black">
         <Reveal className="mx-auto max-w-7xl px-6 md:px-8">
           <h2 className="titre-section">{dict.home.coursesTitle}</h2>
-          <p className="mb-12 mt-4 text-lg font-light text-gray-600">{t(dict.home.coursesIntro, { site: SITE.name })}</p>
+          <p className="mb-12 mt-4 text-lg text-gray-600">{t(dict.home.coursesIntro, { site: SITE.name })}</p>
 
           <CourseCarousel courses={list} labels={dict.carousel} cardLabels={cardLabels} />
 
           <div className="mt-14 text-center">
-            <Link href={localePath(lang, PATHS.courses)} className="btn btn-contour-noir">
+            <Link href={localePath(lang, PATHS.courses)} className="btn btn-noir">
               {dict.home.seeAllCourses}
             </Link>
           </div>
         </Reveal>
       </section>
 
-      {/* 4. Valeurs : dégradé rouge + motif blanc */}
-      <div className="fond-rouge relative">
-        <WhySection labels={dict.why} valuesHref={localePath(lang, PATHS.values)} />
-      </div>
+      {/* 4. Valeurs (fond gris) */}
+      <WhySection lang={lang} labels={dict.why} />
 
       {/* 5. Crée ton compte : photo + bloc rouge */}
       <AccountCta labels={dict.accountCta} signUpHref={`${accountHref}?mode=inscription`} signInHref={accountHref} />

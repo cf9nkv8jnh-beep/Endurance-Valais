@@ -1,6 +1,7 @@
 // Source unique des courses : ajoute une entrée dans `courses`, et le carrousel,
 // le compte à rebours, la carte, le menu et les filtres se mettent à jour tout seuls.
 
+import type { Credit } from "@/data/credits";
 import { dateLocales, localePath, t, type Locale } from "@/i18n/config";
 
 /** Texte dans les 3 langues du site. */
@@ -13,12 +14,14 @@ export type Course = {
   commune: string;
   /** Texte de lieu affiché (si différent de la commune). */
   place?: string;
-  /** Date exacte au format AAAA-MM-JJ, si connue (utilisée par le compte à rebours). */
-  date?: string;
+  /** Date au format AAAA-MM-JJ (utilisée par le compte à rebours et la « prochaine course »). */
+  date: string;
+  /** true = date non confirmée : « date provisoire » s'affiche sous la date. */
+  dateProvisoire?: boolean;
+  /** true = plus de place : badge « Complet » (automatique quand la date est passée). */
+  complet?: boolean;
   /** Heure de départ (HH:MM, heure suisse). Sans heure : début de la journée. */
   startTime?: string;
-  /** Texte affiché quand la date exacte n'est pas connue (sinon « Date à confirmer »). */
-  dateText?: Localized;
   /** Distances des parcours en km. Vide = à compléter. */
   distances: number[];
   /** Les courses Backyard ont leur propre catégorie (pas classées par distance). */
@@ -30,6 +33,10 @@ export type Course = {
    * Les courses avec une photo apparaissent dans le carrousel de la page d'accueil.
    */
   image?: string;
+  /** Cadrage de la photo (object-position), ex. "45% 75%". Par défaut : centrée. */
+  imagePosition?: string;
+  /** Auteur et licence de la photo, affichés en pied de page. */
+  credit?: Credit;
   description?: Localized;
   /** Organisateur (affiché sur la page Partenaires). Sans organisateur : le nom de la course. */
   organizer?: Organizer;
@@ -38,11 +45,6 @@ export type Course = {
    * Sert au calcul de l'accès anticipé du programme fidélité (voir lib/loyalty.ts).
    */
   registrationOpens?: string;
-  /**
-   * Force l'état des inscriptions affiché sur la carte (true = ouvertes, false = fermées).
-   * Prime sur le calcul automatique. Laisser vide pour le calcul automatique.
-   */
-  inscriptionsOuvertes?: boolean;
   /** Dénivelé positif du plus long parcours, en mètres. */
   elevationGain?: number;
 };
@@ -66,7 +68,7 @@ export const courses: Course[] = [
     date: "2026-09-19",
     distances: [], // TODO : distance(s) à compléter
     coords: [46.1775, 6.8697],
-    image: "/images/courses/trail-des-dents-du-midi.jpg",
+    image: "/images/courses/sommet-haute-montagne.jpg",
     description: {
       fr: "Une boucle de montagne organisée depuis plus de 50 ans.",
       de: "Eine Bergrunde, die seit über 50 Jahren organisiert wird.",
@@ -77,10 +79,11 @@ export const courses: Course[] = [
     slug: "defi-des-muverans",
     name: "Défi des Muverans",
     commune: "Ovronnaz",
-    dateText: { fr: "Début septembre 2027", de: "Anfang September 2027", en: "Early September 2027" },
+    date: "2027-09-06", // dernière édition connue : 6 septembre 2025
+    dateProvisoire: true,
     distances: [9, 60],
     coords: [46.1987, 7.1733],
-    image: "/images/courses/defi-des-muverans.jpg",
+    image: "/images/courses/crete.jpg",
     description: {
       fr: "Un 60 km, un 60 km en relais et un 9 km.",
       de: "Ein 60-km-Lauf, ein 60-km-Staffellauf und ein 9-km-Lauf.",
@@ -94,7 +97,7 @@ export const courses: Course[] = [
     date: "2026-07-18",
     distances: [6.8, 15, 21, 45], // TODO : vérifier les 2 distances intermédiaires
     coords: [45.9497, 7.2083],
-    image: "/images/courses/trail-du-velan.jpg",
+    image: "/images/courses/neige-sommet.jpg",
     description: {
       fr: "Quatre parcours de 6,8 à 45 km, au pied du Mont Vélan et du Grand Combin.",
       de: "Vier Strecken von 6,8 bis 45 km, am Fuss des Mont Vélan und des Grand Combin.",
@@ -105,9 +108,11 @@ export const courses: Course[] = [
     slug: "trail-des-cabanes-fully-sorniot",
     name: "Trail des Cabanes et Fully-Sorniot",
     commune: "Fully",
+    date: "2027-09-19", // Fully-Sorniot 2026 : 19 septembre
+    dateProvisoire: true,
     distances: [], // TODO : distance(s) à compléter
     coords: [46.1386, 7.1137],
-    image: "/images/courses/trail-des-cabanes-fully-sorniot.jpg",
+    image: "/images/courses/chemin-vignes.jpg",
     description: {
       fr: "Un parcours à travers vignes, châtaigneraies et lacs autour de la montagne de Sorniot.",
       de: "Eine Strecke durch Reben, Kastanienhaine und Seen rund um die Alp Sorniot.",
@@ -118,12 +123,13 @@ export const courses: Course[] = [
     slug: "trail-de-bouzerou",
     name: "Trail de Bouzerou",
     commune: "Grône",
+    date: "2027-05-22", // édition 2026 : 22-23 mai
+    dateProvisoire: true,
     organizer: { name: "Ski-Club de Grône" },
-    dateText: { fr: "Mai (date à confirmer)", de: "Mai (Datum folgt)", en: "May (date to be confirmed)" },
     distances: [33], // TODO : ajouter les 3 autres parcours
     elevationGain: 2200,
     coords: [46.2493, 7.4592],
-    image: "/images/courses/trail-de-bouzerou.jpg",
+    image: "/images/courses/foret.jpg",
     description: {
       fr: "Quatre courses jusqu'à 33 km et 2200 m de dénivelé, organisées par le Ski-Club de Grône.",
       de: "Vier Läufe bis 33 km und 2200 Höhenmeter, organisiert vom Ski-Club Grône.",
@@ -138,7 +144,7 @@ export const courses: Course[] = [
     date: "2026-08-15",
     distances: [], // TODO : distances des 3 parcours
     coords: [46.1815, 7.0233],
-    image: "/images/courses/trail-des-planets.jpg",
+    image: "/images/courses/village-montagne.jpg",
     description: {
       fr: "Trois parcours en montagne.",
       de: "Drei Bergstrecken.",
@@ -154,7 +160,7 @@ export const courses: Course[] = [
     distances: [15.5, 30, 42],
     elevationGain: 3500,
     coords: [46.1795, 7.293],
-    image: "/images/courses/inalpe-dynafit-trail.jpg",
+    image: "/images/courses/alpage.jpg",
     description: {
       fr: "Des parcours de 15,5 km, 30 km et 42 km (3500 m de dénivelé pour le plus long), ainsi que des courses pour enfants.",
       de: "Strecken von 15,5 km, 30 km und 42 km (3500 Höhenmeter für die längste) sowie Kinderläufe.",
@@ -168,16 +174,26 @@ export const courses: Course[] = [
     date: "2026-12-05",
     distances: [], // TODO : distance(s) à compléter
     coords: [46.2347, 7.3648],
-    image: "/images/courses/trail-des-chateaux.jpg",
+    image: "/images/courses/sion-valere-tourbillon.jpg",
+    imagePosition: "47% 75%",
+    credit: {
+      title: "Valère et Tourbillon, Sion",
+      author: "Christian David",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Val%C3%A8re_et_Tourbillon.jpg",
+    },
   },
   {
     slug: "backyard-ultra",
     name: "Backyard Ultra",
     commune: "Saillon",
+    date: "2027-10-17", // édition d'automne 2026 : 17-18 octobre
+    dateProvisoire: true,
     distances: [6.7],
     format: "backyard",
     coords: [46.1712, 7.1873],
-    image: "/images/courses/backyard-ultra.jpg",
+    image: "/images/courses/lac.jpg",
     description: {
       fr: "Des boucles de 6,7 km.",
       de: "Runden von 6,7 km.",
@@ -214,6 +230,9 @@ export const categoryIds: string[] = [...DISTANCE_BANDS.map((b) => b.id), BACKYA
   (id) => courses.some((c) => courseTypes(c).includes(id)),
 );
 
+/** Distances du menu « Courses » (sans le Backyard). */
+export const distanceIds = categoryIds.filter((id) => id !== BACKYARD_ID);
+
 // ---------- Communes (« Courses par localisation ») ----------
 
 export const slugify = (s: string) =>
@@ -241,15 +260,12 @@ export function placeLabel(course: Course) {
   return course.place ?? course.commune;
 }
 
-export function formatDate(course: Course, lang: Locale, dateTbc: string) {
-  if (course.date) {
-    return new Date(`${course.date}T12:00:00`).toLocaleDateString(dateLocales[lang], {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    });
-  }
-  return course.dateText?.[lang] ?? dateTbc;
+export function formatDate(course: Course, lang: Locale) {
+  return new Date(`${course.date}T12:00:00`).toLocaleDateString(dateLocales[lang], {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
 }
 
 export function formatDistances(course: Course, lang: Locale, loopsTemplate: string) {
@@ -260,14 +276,13 @@ export function formatDistances(course: Course, lang: Locale, loopsTemplate: str
 
 /** `today` au format AAAA-MM-JJ (voir lib/today.ts). */
 export function isPast(course: Course, today: string) {
-  return course.date !== undefined && course.date < today;
+  return course.date < today;
 }
 
-/** À venir d'abord (par date), puis dates à confirmer, puis éditions passées. */
+/** À venir d'abord (par date), puis éditions passées. */
 export function sortCourses(list: Course[], today: string) {
-  const rank = (c: Course) => (isPast(c, today) ? 2 : c.date ? 0 : 1);
   return [...list].sort(
-    (a, b) => rank(a) - rank(b) || (a.date ?? "").localeCompare(b.date ?? ""),
+    (a, b) => Number(isPast(a, today)) - Number(isPast(b, today)) || a.date.localeCompare(b.date),
   );
 }
 
@@ -296,34 +311,22 @@ export const partners: Partner[] = Array.from(
     .values(),
 );
 
-/**
- * Course mise en avant dans le carrousel d'accueil : la prochaine course datée ;
- * sinon la course la plus récente du catalogue ; sinon la première de la liste.
- */
+/** Course mise en avant dans le carrousel d'accueil : la prochaine ; sinon la plus récente. */
 export function featuredCourse(today: string): Course {
-  const dated = courses.filter((c) => c.date).sort((a, b) => a.date!.localeCompare(b.date!));
-  return dated.find((c) => !isPast(c, today)) ?? dated.at(-1) ?? courses[0];
+  const byDate = [...courses].sort((a, b) => a.date.localeCompare(b.date));
+  return byDate.find((c) => !isPast(c, today)) ?? byDate[byDate.length - 1];
 }
 
 // ---------- État des inscriptions (badge des cartes) ----------
 
-export type RegistrationStatus = "open" | "closed" | null;
+export type RegistrationStatus = "open" | "full";
 
 /**
- * État des inscriptions affiché sur la carte d'une course :
- * - `inscriptionsOuvertes` (si renseigné) prime sur tout le reste ;
- * - date « à confirmer » → aucun badge (`null`) ;
- * - course passée → fermées ;
- * - date d'ouverture renseignée et pas encore atteinte → fermées ;
- * - sinon → ouvertes.
- * `today` au format AAAA-MM-JJ (voir lib/today.ts).
+ * Badge d'une course : « Complet » si sa date est passée ou si `complet` est à true,
+ * sinon « Inscriptions ouvertes ». `today` au format AAAA-MM-JJ (voir lib/today.ts).
  */
 export function registrationStatus(course: Course, today: string): RegistrationStatus {
-  if (course.inscriptionsOuvertes !== undefined) return course.inscriptionsOuvertes ? "open" : "closed";
-  if (!course.date) return null;
-  if (isPast(course, today)) return "closed";
-  if (course.registrationOpens && course.registrationOpens.slice(0, 10) > today) return "closed";
-  return "open";
+  return course.complet || isPast(course, today) ? "full" : "open";
 }
 
 /** Données légères envoyées aux composants navigateur (carrousels, carte, compte à rebours). */
@@ -333,29 +336,34 @@ export type CourseSummary = {
   name: string;
   place: string;
   dateLabel: string;
-  /** Date exacte (AAAA-MM-JJ) et heure de départ, si connues. */
-  date?: string;
+  /** « date provisoire » (traduit) si la date n'est pas confirmée. */
+  provisional?: string;
+  /** Date (AAAA-MM-JJ) et heure de départ, si connue. */
+  date: string;
   startTime?: string;
   coords: [number, number];
   image: string;
+  imagePosition?: string;
   past: boolean;
   status: RegistrationStatus;
 };
 
 export function toSummary(
   course: Course,
-  { today, lang, dateTbc }: { today: string; lang: Locale; dateTbc: string },
+  { today, lang, provisionalLabel }: { today: string; lang: Locale; provisionalLabel: string },
 ): CourseSummary {
   return {
     slug: course.slug,
     href: localePath(lang, `/courses/${course.slug}`),
     name: course.name,
     place: placeLabel(course),
-    dateLabel: formatDate(course, lang, dateTbc),
+    dateLabel: formatDate(course, lang),
+    provisional: course.dateProvisoire ? provisionalLabel : undefined,
     date: course.date,
     startTime: course.startTime,
     coords: course.coords,
     image: course.image ?? DEFAULT_IMAGE,
+    imagePosition: course.imagePosition,
     past: isPast(course, today),
     status: registrationStatus(course, today),
   };

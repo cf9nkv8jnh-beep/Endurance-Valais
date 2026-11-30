@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
+import { Anton, Geist } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ImageReveal from "@/components/ImageReveal";
-import { categoryIds, locations } from "@/data/courses";
+import { distanceIds } from "@/data/courses";
 import { SITE } from "@/data/site";
 import { locales, t } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Police du texte, des boutons et de la barre de navigation
+const police = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// Police des titres (sportive, condensée). Pour en changer : remplace-la ici,
+// Police des titres (haute, étroite, très grasse : une seule graisse). Pour en changer : remplace-la ici,
 // la variable --police-titres (app/globals.css) suit automatiquement.
-const titres = Barlow_Condensed({
-  variable: "--font-barlow",
+const titres = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["700", "800"],
+  weight: "400",
 });
+
+// Chiffres à sept segments du compte à rebours (licence OFL : app/fonts/DSEG-LICENSE.txt)
+const chrono = localFont({ src: "../fonts/DSEG7Classic-Bold.woff2", variable: "--font-dseg7", weight: "700" });
 
 // Une version du site par langue : /fr, /de, /en
 export function generateStaticParams() {
@@ -42,15 +42,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [lang, dict] = await Promise.all([getLocale(), getDictionary()]);
-  const categories = categoryIds.map((id) => ({
+  const distances = distanceIds.map((id) => ({
     id,
-    label: dict.categories[id as keyof typeof dict.categories] ?? id,
+    label: dict.distances[id as keyof typeof dict.distances] ?? id,
   }));
 
   return (
-    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} ${titres.variable} h-full antialiased`}>
+    <html lang={lang} data-scroll-behavior="smooth" className={`${police.variable} ${titres.variable} ${chrono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-black font-sans text-white">
-        <Header lang={lang} nav={dict.nav} categories={categories} locations={locations} />
+        <Header lang={lang} nav={dict.nav} distances={distances} />
         <div className="flex-1">{children}</div>
         <Footer />
         <ImageReveal />
