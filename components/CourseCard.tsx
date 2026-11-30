@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import type { CSSProperties } from "react";
+import CardArrow from "@/components/CardArrow";
 import type { CourseSummary } from "@/data/courses";
 
-// Au survol de la carte ou au focus clavier : jaune, souligné, léger agrandissement (sans décaler la mise en page)
-const highlightClass =
-  "origin-left underline-offset-4 transition-[color,scale] duration-[250ms] ease-out group-hover:text-jaune group-hover:underline group-has-[:focus-visible]:text-jaune group-has-[:focus-visible]:underline motion-safe:group-hover:scale-[1.06] motion-safe:group-has-[:focus-visible]:scale-[1.06]";
+// Au survol de la carte ou au focus clavier : titre et lien en rouge, soulignement fin tout près du texte
+const underlineClass =
+  "decoration-[1.5px] underline-offset-2 [text-decoration-skip-ink:auto] transition-colors duration-200 group-hover:text-rouge group-hover:underline group-has-[:focus-visible]:text-rouge group-has-[:focus-visible]:underline";
 
 export type CourseCardLabels = {
   details: string;
@@ -16,7 +16,7 @@ export type CourseCardLabels = {
 
 /**
  * Carte de course presque carrée : photo 4:3 avec badge, puis date (étiquette noire), titre, lieu et lien.
- * Fond clair (--gris-carte) ; au survol, fond très sombre (--gris-carte-survol) et textes blancs / jaunes.
+ * Fond clair (--gris-carte), aussi au survol : le titre et le lien passent en rouge, soulignés, la carte et la photo zooment légèrement, la flèche rouge grandit.
  */
 export default function CourseCard({
   course,
@@ -32,7 +32,7 @@ export default function CourseCard({
 }) {
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-carte border border-gray-400 bg-gris-carte text-black shadow-md transition duration-[250ms] ease-out hover:-translate-y-1 hover:bg-gris-carte-survol hover:text-white hover:shadow-2xl has-[:focus-visible]:bg-gris-carte-survol has-[:focus-visible]:text-white ${className}`}
+      className={`group relative flex flex-col overflow-hidden rounded-carte border border-gray-400 bg-gris-carte text-black shadow-md transition-[scale] duration-[400ms] ease-out hover:z-10 has-[:focus-visible]:z-10 motion-safe:hover:scale-[1.03] motion-safe:has-[:focus-visible]:scale-[1.03] ${className}`}
     >
       {/* Photo : apparaît en fondu au défilement (voir components/ImageReveal.tsx) */}
       <div
@@ -45,14 +45,14 @@ export default function CourseCard({
           src={course.image}
           alt=""
           fill
-          sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 75vw"
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 48vw, 95vw"
           style={{ objectPosition: course.imagePosition }}
-          className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+          className="object-cover transition-[scale] duration-[400ms] ease-out motion-safe:group-hover:scale-[1.08] motion-safe:group-has-[:focus-visible]:scale-[1.08]"
         />
 
-        {/* Badge : « Inscriptions ouvertes » (vert) ou « Complète » (rouge) */}
+        {/* Badge collé dans l'angle : « Inscriptions ouvertes » (vert) ou « Complète » (rouge) */}
         <span
-          className={`absolute left-3 top-3 rounded-carte px-2.5 py-1 text-[11px] uppercase tracking-wide text-white shadow-sm ${
+          className={`absolute left-0 top-0 px-4 py-2 font-titres text-[15px] leading-tight uppercase tracking-[0.04em] text-white ${
             course.status === "open" ? "bg-vert" : "bg-rouge"
           }`}
         >
@@ -64,7 +64,7 @@ export default function CourseCard({
         <p className="text-xs">
           <span className="rounded-carte bg-black px-2 py-0.5 uppercase text-white">{course.dateLabel}</span>
         </p>
-        <h3 className={`mt-1.5 text-lg ${highlightClass}`}>{course.name}</h3>
+        <h3 className={`mt-1.5 text-lg ${underlineClass}`}>{course.name}</h3>
         <p className="mt-0.5 flex items-center gap-1.5 text-sm">
           <Pin />
           <span className="truncate">{course.place}</span>
@@ -72,24 +72,22 @@ export default function CourseCard({
       </div>
 
       {/* Bas de carte : lien + flèche rouge dans l'angle (décoratif, le lien couvre la carte) */}
-      <div aria-hidden className="absolute bottom-0 right-0 flex items-center gap-4 text-xs uppercase tracking-wide">
-        <span className={highlightClass}>{labels.details}</span>
-        <span className="flex h-9 w-12 items-center justify-center bg-rouge text-white transition-colors duration-[250ms] [clip-path:polygon(25%_0,100%_0,100%_100%,0_100%)] group-hover:bg-rouge-survol group-has-[:focus-visible]:bg-rouge-survol">
-          <ChevronRight className="ml-2 h-5 w-5" />
-        </span>
+      <div aria-hidden className="absolute bottom-0 right-0 flex items-center gap-6 text-xs uppercase tracking-wide">
+        <span className={underlineClass}>{labels.details}</span>
+        <CardArrow />
       </div>
 
       {/* Lien qui couvre toute la carte */}
       <Link
         href={course.href}
         aria-label={`${labels.details} : ${course.name}`}
-        className="absolute inset-0 z-10 rounded-carte focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-jaune"
+        className="absolute inset-0 z-10 rounded-carte focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black"
       />
     </article>
   );
 }
 
-/** Pin de localisation plein (noir, blanc au survol de la carte). */
+/** Pin de localisation plein (noir). */
 function Pin() {
   return (
     <svg viewBox="0 0 16 20" fill="currentColor" fillRule="evenodd" aria-hidden className="h-4 w-auto shrink-0">

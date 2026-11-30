@@ -34,10 +34,10 @@ export default function AccountCta({
           <p className="mb-10 text-lg">{labels.text}</p>
 
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Link href={signUpHref} className="btn btn-blanc">
+            <Link href={signUpHref} className="btn btn-accueil [--fond-bouton:white] [--texte-bouton:black]">
               {labels.signUp}
             </Link>
-            <Link href={signInHref} className="btn btn-contour-blanc">
+            <Link href={signInHref} className="btn btn-accueil [--fond-bouton:black]">
               {labels.signIn}
             </Link>
           </div>

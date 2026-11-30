@@ -6,7 +6,6 @@
     "mainNav": "Main navigation",
     "mobileNav": "Mobile navigation",
     "homeLink": "{site}, home",
-    "home": "Home",
     "courses": "Races",
     "seeAllCourses": "View all races",
     "byLocation": "Races by location",
@@ -22,7 +21,7 @@
     "loyalty": "Loyalty programme",
     "information": "Information",
     "account": "My account",
-    "byDistance": "Races by distance",
+    "byDistance": "Distance",
     "whoWeAre": "Who we are",
     "photos": "Photos",
     "news": "News"
@@ -73,6 +72,7 @@
     "hours": "Hours",
     "minutes": "Minutes",
     "seconds": "Seconds",
+    "more": "Learn more",
     "none": "Dates for the next races will be announced soon."
   },
   "home": {
@@ -145,11 +145,7 @@
     }
   },
   "footer": {
-    "tagline": "Rewarding loyalty. Strengthening local races.",
     "linksLabel": "Footer links",
-    "navigation": "Navigation",
-    "follow": "Follow us",
-    "join": "Join the movement",
     "credits": "Photo and video credits:",
     "adapted": "cropped"
   },

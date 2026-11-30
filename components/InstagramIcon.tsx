@@ -1,10 +1,12 @@
-export default function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
+export default function InstagramIcon({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
+      width={26}
+      height={26}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="1.75"
       strokeLinecap="round"
       aria-hidden
       className={className}

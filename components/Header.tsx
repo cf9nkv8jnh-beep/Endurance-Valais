@@ -6,6 +6,7 @@ import { useEffect, useState, useSyncExternalStore, type FocusEvent } from "reac
 import { ChevronDown, Menu, UserRound, X } from "lucide-react";
 import Logo from "@/components/Logo";
 import SiteName from "@/components/SiteName";
+import InstagramLink from "@/components/InstagramLink";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { localePath, t, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -31,16 +32,17 @@ type Props = {
   distances: { id: string; label: string }[];
 };
 
-// Texte fin en majuscules + léger soulignement au survol
+// Onglets : gras, majuscules ; ligne rouge de 2 px qui s'étend du centre au survol, au focus
+// et tant que le menu de l'onglet est ouvert (aria-expanded)
 const tabClass =
-  "relative flex items-center gap-1 whitespace-nowrap py-2 text-sm font-bold uppercase tracking-[0.05em] text-white transition-colors xl:text-[17px] 2xl:text-lg 2xl:tracking-[0.12em] duration-200 hover:text-gris-survol after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-white after:transition-transform hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100";
+  "relative flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-bold uppercase tracking-[0.06em] text-white after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-center after:scale-x-0 after:bg-rouge after:transition-transform after:duration-[250ms] hover:after:scale-x-100 focus-visible:outline-none focus-visible:after:scale-x-100 aria-expanded:after:scale-x-100 xl:text-sm 2xl:text-[15px] 2xl:tracking-[0.1em]";
 
 // Liens des menus déroulants et du menu burger : gris clair au survol, soulignement conservé
 const dropLinkClass =
   "text-sm text-white/90 transition-colors duration-200 hover:text-gris-survol hover:underline hover:underline-offset-4";
 
-// Icônes et liens simples de la barre (logo, compte, burger)
-const iconLinkClass = "text-white transition-colors duration-200 hover:text-gris-survol";
+// Icônes de la barre (compte, burger) : rouge au survol
+const iconLinkClass = "text-white transition-colors duration-[250ms] hover:text-rouge focus-visible:text-rouge";
 
 /** Au-delà de ce défilement (px), la barre de l'accueil devient noire. */
 const SCROLL_SOLID_PX = 80;
@@ -65,7 +67,6 @@ export default function Header({ lang, nav, distances }: Props) {
 
   // ---- Contenu de la barre, dans l'ordre d'affichage (ordinateur et mobile) ----
   const items: NavItem[] = [
-    { kind: "link", label: nav.home, href: href(PATHS.home) },
     {
       kind: "menu",
       id: "courses",
@@ -135,20 +136,23 @@ export default function Header({ lang, nav, distances }: Props) {
         solid ? "bg-black" : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between gap-4 px-6 md:px-10 lg:px-6 2xl:px-10">
-        {/* Logo */}
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:h-20 2xl:px-10">
+        {/* Logo + nom : lien vers l'accueil. Au survol : logo et nom rouges */}
         <Link
           href={href(PATHS.home)}
           onClick={closeAll}
           aria-label={t(nav.homeLink, { site: SITE.name })}
-          className={`flex shrink-0 items-center gap-2 ${iconLinkClass}`}
+          className="group/logo flex shrink-0 origin-left items-center gap-2 transition-[scale] duration-[250ms] focus-visible:outline-none motion-safe:hover:scale-[1.03] motion-safe:focus-visible:scale-[1.03]"
         >
-          <Logo className="h-8 text-rouge" />
-          <SiteName className="text-lg" />
+          <Logo
+            className="h-[clamp(1.75rem,9.5vw,2.625rem)] shrink-0 text-white transition-colors duration-[250ms] [--neige:rgb(0_0_0/0.45)] group-hover/logo:text-rouge group-focus-visible/logo:text-rouge lg:h-[2.875rem]" />
+          <SiteName
+            className="text-[clamp(0.95rem,5.2vw,1.625rem)] leading-none tracking-[0.06em] xl:text-[1.8rem]"
+          />
         </Link>
 
         {/* Onglets (ordinateur) */}
-        <nav aria-label={nav.mainNav} className="hidden h-full items-center gap-4 lg:flex xl:gap-6 2xl:gap-9">
+        <nav aria-label={nav.mainNav} className="hidden h-full items-center gap-2.5 lg:flex xl:gap-5 2xl:gap-9">
           {items.map((item) =>
             item.kind === "link" ? (
               <Link key={item.href} href={item.href} className={tabClass}>
@@ -166,7 +170,7 @@ export default function Header({ lang, nav, distances }: Props) {
                   // Petit menu déroulant
                   <ul
                     id={`menu-${item.id}`}
-                    className="motif-sombre absolute left-1/2 top-full w-56 -translate-x-1/2 divide-y divide-white/15 bg-gris-menu px-6 py-2 shadow-lg"
+                    className="absolute left-1/2 top-full w-56 -translate-x-1/2 divide-y divide-white/10 bg-gris-menu px-6 py-2 shadow-lg"
                   >
                     {item.entries.map((e) => (
                       <li key={e.href ?? e.label}>
@@ -186,19 +190,19 @@ export default function Header({ lang, nav, distances }: Props) {
           )}
         </nav>
 
-        {/* Droite : langue + compte (+ burger sur mobile) */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        {/* Droite : langue, compte, Instagram (sur petit écran : langue + burger, le reste est dans le menu) */}
+        <div className="flex shrink-0 items-center sm:gap-1">
           <LanguageSwitcher lang={lang} label={nav.language} />
           <Link
             href={href(PATHS.account)}
             onClick={closeAll}
             aria-label={nav.account}
             title={nav.account}
-            className={`p-2 ${iconLinkClass}`}
+            className={`p-2 max-sm:hidden ${iconLinkClass}`}
           >
-            <UserRound aria-hidden strokeWidth={1.5} className="h-5 w-5" />
+            <UserRound aria-hidden strokeWidth={1.75} width={26} height={26} />
           </Link>
-          {/* Instagram, retiré pour l'instant : <InstagramLink label={nav.instagram} /> (components/InstagramLink.tsx) */}
+          <InstagramLink label={nav.instagram} className="max-sm:hidden" />
           <button
             type="button"
             className={`p-2 lg:hidden ${iconLinkClass}`}
@@ -217,9 +221,9 @@ export default function Header({ lang, nav, distances }: Props) {
         <nav
           id="mobile-menu"
           aria-label={nav.mobileNav}
-          className="motif-sombre relative max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/10 bg-gris-menu px-6 pb-8 pt-2 lg:hidden"
+          className="relative max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-white/10 bg-gris-menu px-6 pb-8 pt-2 lg:hidden"
         >
-          <ul className="divide-y divide-white/15 text-[17px] font-bold uppercase tracking-[0.2em]">
+          <ul className="divide-y divide-white/10 text-[15px] font-bold uppercase tracking-[0.2em]">
             {items.map((item) =>
               item.kind === "link" ? (
                 <li key={item.href}>
@@ -261,6 +265,13 @@ export default function Header({ lang, nav, distances }: Props) {
               ),
             )}
           </ul>
+          {/* Compte et Instagram */}
+          <div className="mt-6 flex gap-4 border-t border-white/10 pt-5">
+            <Link href={href(PATHS.account)} onClick={closeAll} aria-label={nav.account} className={`-ml-2 p-2 ${iconLinkClass}`}>
+              <UserRound aria-hidden strokeWidth={1.75} width={28} height={28} />
+            </Link>
+            <InstagramLink label={nav.instagram} />
+          </div>
         </nav>
       )}
     </header>

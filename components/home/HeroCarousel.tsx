@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import SlideIndicator from "@/components/SlideIndicator";
 import { t } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
-/** Durée d'affichage d'une diapositive (ou durée de sa vidéo si elle est plus courte). */
-const AUTOPLAY_MS = 8000;
+/** Durée d'affichage de chaque diapositive. */
+const AUTOPLAY_MS = 6000;
 /** Distance minimale (px) d'un glissement au doigt pour changer de diapositive. */
 const SWIPE_PX = 50;
 /** Durée du fondu : la vidéo précédente est retirée une fois le fondu terminé. */
@@ -46,26 +47,21 @@ export type HeroSlide = {
 /**
  * Grand carrousel de vidéos de la page d'accueil.
  * - texte aligné à gauche, partie droite de l'image libre
- * - changement automatique (8 s) en fondu, en boucle infinie ; flèches, points, glissement tactile :
- *   le défilement repart alors de la nouvelle diapositive
- * - la barre de progression commande le défilement : quand elle est pleine, on passe à la suivante
- * - pause seulement si la souris survole le carrousel ou si l'onglet du navigateur est caché
+ * - changement automatique toutes les 6 secondes, en fondu et en boucle infinie
+ * - flèches, traits, glissement tactile : le défilement repart de la nouvelle diapositive
+ * - pause uniquement quand l'onglet du navigateur est caché
  * - seules la vidéo affichée et la suivante sont chargées
  * - poster à la place de la vidéo sur mobile, ou si la vidéo ne se charge pas
  */
 export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; labels: Dictionary["hero"] }) {
   const count = slides.length;
-  // Diapositive affichée, celle d'avant (gardée le temps du fondu) et numéro de passage (relance la barre)
+  // Diapositive affichée, celle d'avant (gardée le temps du fondu) et numéro de passage (relance le minuteur)
   const [{ index, previous, run }, setPosition] = useState<{ index: number; previous: number | null; run: number }>({
     index: 0,
     previous: null,
     run: 0,
   });
-  const [hovered, setHovered] = useState(false);
   const tabHidden = useSyncExternalStore(subscribeVisibility, isTabHidden, () => false);
-  const paused = hovered || tabHidden;
-  // Durée des vidéos (ms), connue une fois la vidéo chargée
-  const [durations, setDurations] = useState<Record<string, number>>({});
   const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
   // Le serveur rend les posters ; le navigateur ajoute ensuite les vidéos sur grand écran
   const posterOnly = useSyncExternalStore(subscribePosterOnly, isPosterOnly, () => true);
@@ -76,6 +72,16 @@ export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; 
       const target = ((i % count) + count) % count;
       return { index: target, previous: target === p.index ? p.previous : p.index, run: p.run + 1 };
     });
+
+  // Défilement automatique : un nouveau minuteur à chaque passage (automatique, flèche ou trait)
+  useEffect(() => {
+    if (tabHidden || count < 2) return;
+    const id = setTimeout(
+      () => setPosition((p) => ({ index: (p.index + 1) % count, previous: p.index, run: p.run + 1 })),
+      AUTOPLAY_MS,
+    );
+    return () => clearTimeout(id);
+  }, [run, tabHidden, count]);
 
   // Fondu terminé : on décharge la vidéo précédente
   useEffect(() => {
@@ -94,9 +100,6 @@ export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; 
     <section
       aria-roledescription="carousel"
       aria-label={labels.slides}
-      // Souris uniquement : un toucher sur mobile ne doit jamais bloquer le défilement
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
       onTouchStart={(e) => (touchStartX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchStartX.current === null) return;
@@ -120,7 +123,6 @@ export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; 
                 <SlideVideo
                   src={s.video}
                   active={i === index}
-                  onDuration={(ms) => setDurations((d) => ({ ...d, [s.id]: ms }))}
                   onFail={() => setFailed((f) => new Set(f).add(s.id))}
                 />
               )}
@@ -135,66 +137,37 @@ export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; 
 
       {/* Texte de la diapositive : à gauche, en bas sur mobile, centré verticalement sur ordinateur */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl items-end px-6 pb-28 pt-36 md:items-center md:px-10 md:pb-24">
-        <div key={current.id} aria-live={paused ? "polite" : "off"} className="animate-fade-in max-w-2xl">
-          <p className="font-titres text-xl uppercase tracking-[0.04em] text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] md:text-3xl">{current.kicker}</p>
+        <div key={current.id} aria-live="off" className="animate-fade-in font-titres max-w-2xl">
+          <p className="text-xl uppercase tracking-[0.04em] text-rouge [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] md:text-3xl">{current.kicker}</p>
           <h2 className="mt-2 text-[clamp(2.75rem,7vw,6.5rem)]">{current.title}</h2>
-          {current.details && <p className="mt-5 text-xl text-white/90 md:text-2xl">{current.details}</p>}
-          <Link href={current.href} className="btn btn-clair mt-9 px-8 py-5 text-sm md:px-12 md:py-6 md:text-base">
+          {current.details && <p className="mt-5 text-lg tracking-[0.03em] text-white/90 md:text-2xl">{current.details}</p>}
+          <Link href={current.href} className="btn btn-rouge mt-9 rounded-carte font-titres tracking-[0.08em] px-8 py-5 text-sm md:px-12 md:py-6 md:text-base">
             {current.button}
             <ChevronRight aria-hidden className="h-5 w-5 shrink-0" />
           </Link>
         </div>
       </div>
 
-      {/* Navigation : flèches + points (point actif en blanc) */}
+      {/* Navigation : flèches + traits (trait actif et flèches en rouge) */}
       {count > 1 && (
-        <div className="absolute inset-x-0 bottom-6 z-10">
-        <div className="flex items-center justify-center gap-4">
+        <div className="absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-4">
           <button
             type="button"
             aria-label={labels.previous}
             onClick={() => goTo(index - 1)}
-            className="flex h-9 w-9 items-center justify-center bg-black/70 transition-colors duration-200 hover:bg-black"
+            className="flex h-12 w-12 items-center justify-center rounded-carte bg-rouge text-white transition-colors duration-200 hover:bg-rouge-fonce"
           >
-            <ChevronLeft aria-hidden className="h-5 w-5" />
+            <ChevronLeft aria-hidden className="h-6 w-6" />
           </button>
-          <div className="flex gap-2">
-            {slides.map((s, i) => (
-              <button
-                key={s.id}
-                type="button"
-                aria-label={t(labels.goTo, { name: s.kicker })}
-                aria-current={i === index}
-                onClick={() => goTo(i)}
-                className="flex h-6 w-6 items-center justify-center"
-              >
-                <span
-                  className={`block h-2.5 w-2.5 rounded-full transition-colors duration-300 ${i === index ? "bg-white" : "bg-white/45 hover:bg-white/80"}`}
-                />
-              </button>
-            ))}
-          </div>
+          <SlideIndicator labels={slides.map((s) => t(labels.goTo, { name: s.kicker }))} active={index} onSelect={goTo} />
           <button
             type="button"
             aria-label={labels.next}
             onClick={() => goTo(index + 1)}
-            className="flex h-9 w-9 items-center justify-center bg-black/70 transition-colors duration-200 hover:bg-black"
+            className="flex h-12 w-12 items-center justify-center rounded-carte bg-rouge text-white transition-colors duration-200 hover:bg-rouge-fonce"
           >
-            <ChevronRight aria-hidden className="h-5 w-5" />
+            <ChevronRight aria-hidden className="h-6 w-6" />
           </button>
-        </div>
-        {/* Temps restant avant la diapositive suivante */}
-        <div aria-hidden className="mx-auto mt-3 h-0.5 w-36 overflow-hidden bg-white/30">
-          <div
-            key={run}
-            className="hero-progress h-full origin-left bg-white"
-            style={{
-              animationDuration: `${posterOnly ? AUTOPLAY_MS : Math.min(AUTOPLAY_MS, durations[current.id] ?? AUTOPLAY_MS)}ms`,
-              animationPlayState: paused ? "paused" : "running",
-            }}
-            onAnimationEnd={() => goTo(index + 1)}
-          />
-        </div>
         </div>
       )}
     </section>
@@ -202,12 +175,7 @@ export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; 
 }
 
 /** Vidéo muette en boucle : lue seulement quand sa diapositive est affichée. */
-function SlideVideo({ src, active, onDuration, onFail }: {
-  src: string;
-  active: boolean;
-  onDuration: (ms: number) => void;
-  onFail: () => void;
-}) {
+function SlideVideo({ src, active, onFail }: { src: string; active: boolean; onFail: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -231,7 +199,6 @@ function SlideVideo({ src, active, onDuration, onFail }: {
       preload="auto"
       aria-hidden
       tabIndex={-1}
-      onLoadedMetadata={(e) => Number.isFinite(e.currentTarget.duration) && onDuration(e.currentTarget.duration * 1000)}
       onError={onFail}
       className="absolute inset-0 h-full w-full object-cover"
     />

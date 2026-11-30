@@ -11,7 +11,16 @@ function rememberLocale(locale: Locale) {
 }
 
 /** Sélecteur de langue : FR / DE / EN. Le choix est mémorisé dans un cookie. */
-export default function LanguageSwitcher({ lang, label }: { lang: Locale; label: string }) {
+export default function LanguageSwitcher({
+  lang,
+  label,
+  placement = "down",
+}: {
+  lang: Locale;
+  label: string;
+  /** Sens d'ouverture de la liste (« up » dans le pied de page). */
+  placement?: "down" | "up";
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -49,7 +58,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1 p-2 text-xs uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:text-gris-survol"
+        className="flex items-center gap-1 p-2 text-xs uppercase tracking-[0.2em] text-white transition-colors duration-[250ms] hover:text-rouge focus-visible:text-rouge"
       >
         {lang}
         <ChevronDown
@@ -60,7 +69,9 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
       </button>
 
       {open && (
-        <ul className="motif-sombre absolute right-0 top-full z-10 mt-2 w-40 overflow-hidden bg-gris-menu py-1 shadow-lg">
+        <ul
+          className={`absolute z-10 w-40 overflow-hidden bg-gris-menu py-1 text-white shadow-lg ${placement === "up" ? "bottom-full left-0 mb-2 sm:left-auto sm:right-0" : "right-0 top-full mt-2"}`}
+        >
           {locales.map((l) => (
             <li key={l}>
               <button

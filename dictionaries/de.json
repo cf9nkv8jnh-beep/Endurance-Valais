@@ -6,7 +6,6 @@
     "mainNav": "Hauptnavigation",
     "mobileNav": "Mobile Navigation",
     "homeLink": "{site}, Startseite",
-    "home": "Startseite",
     "courses": "Läufe",
     "seeAllCourses": "Alle Läufe ansehen",
     "byLocation": "Läufe nach Ort",
@@ -22,7 +21,7 @@
     "loyalty": "Treueprogramm",
     "information": "Informationen",
     "account": "Mein Konto",
-    "byDistance": "Läufe nach Distanz",
+    "byDistance": "Distanz",
     "whoWeAre": "Wer wir sind",
     "photos": "Fotos",
     "news": "News"
@@ -73,6 +72,7 @@
     "hours": "Stunden",
     "minutes": "Minuten",
     "seconds": "Sekunden",
+    "more": "Mehr erfahren",
     "none": "Die Daten der nächsten Läufe werden bald bekannt gegeben."
   },
   "home": {
@@ -145,11 +145,7 @@
     }
   },
   "footer": {
-    "tagline": "Treue belohnen. Lokale Läufe stärken.",
     "linksLabel": "Links in der Fusszeile",
-    "navigation": "Navigation",
-    "follow": "Folge uns",
-    "join": "Der Bewegung beitreten",
     "credits": "Foto- und Videonachweise:",
     "adapted": "zugeschnitten"
   },

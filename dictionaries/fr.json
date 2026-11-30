@@ -6,7 +6,6 @@
     "mainNav": "Navigation principale",
     "mobileNav": "Navigation mobile",
     "homeLink": "{site}, accueil",
-    "home": "Accueil",
     "courses": "Courses",
     "seeAllCourses": "Voir toutes les courses",
     "byLocation": "Courses par localisation",
@@ -22,7 +21,7 @@
     "loyalty": "Programme fidélité",
     "information": "Informations",
     "account": "Mon compte",
-    "byDistance": "Courses par distance",
+    "byDistance": "Distance",
     "whoWeAre": "Qui sommes-nous",
     "photos": "Photos",
     "news": "News"
@@ -73,6 +72,7 @@
     "hours": "Heures",
     "minutes": "Minutes",
     "seconds": "Secondes",
+    "more": "En savoir plus",
     "none": "Les dates des prochaines courses seront bientôt annoncées."
   },
   "home": {
@@ -145,11 +145,7 @@
     }
   },
   "footer": {
-    "tagline": "Récompenser la fidélité. Renforcer les courses locales.",
     "linksLabel": "Liens du pied de page",
-    "navigation": "Navigation",
-    "follow": "Nous suivre",
-    "join": "Rejoindre le mouvement",
     "credits": "Crédits photos et vidéos :",
     "adapted": "recadré"
   },

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { CSSProperties } from "react";
+import CardArrow from "@/components/CardArrow";
 import { PATHS, SITE } from "@/data/site";
 import { VALUES } from "@/data/values";
 import { localePath, t, type Locale } from "@/i18n/config";
@@ -14,9 +14,9 @@ import type { Dictionary } from "@/i18n/dictionaries";
  */
 export default function WhySection({ lang, labels }: { lang: Locale; labels: Dictionary["why"] }) {
   return (
-    <section className="pb-16">
+    <section className="pb-[var(--espace-section)]">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
-        <h2 className="mb-8 text-4xl text-black md:text-5xl">{t(labels.title, { site: SITE.name })}</h2>
+        <h2 className="titre-section mb-8 text-black">{t(labels.title, { site: SITE.name })}</h2>
 
         {/* 4 cartes : une ligne sur ordinateur, défilement horizontal sur mobile */}
         <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
@@ -41,17 +41,12 @@ export default function WhySection({ lang, labels }: { lang: Locale; labels: Dic
                     className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
                   />
                 </div>
-                {/* Dégradé pour la lisibilité du titre */}
+                {/* Dégradé pour la lisibilité du titre et de la flèche */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end text-white justify-between gap-3 p-5">
-                  <h3 className="text-xl">{item.title}</h3>
-                  <span
-                    aria-hidden
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/30 text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-white group-hover:text-black"
-                  >
-                    <ArrowRight className="h-5 w-5" />
-                  </span>
+                <div className="absolute inset-x-0 bottom-0 p-5 pr-[4.75rem] text-white max-[24rem]:pb-16 max-[24rem]:pr-5 md:max-lg:pb-16 md:max-lg:pr-5">
+                  <h3 className="text-xl md:max-lg:text-lg">{item.title}</h3>
                 </div>
+                <CardArrow className="absolute bottom-0 right-0" />
                 {/* Lien qui couvre toute la carte */}
                 <Link
                   href={localePath(lang, `${PATHS.about}#${v.anchor}`)}
@@ -64,7 +59,7 @@ export default function WhySection({ lang, labels }: { lang: Locale; labels: Dic
         </ul>
 
         <div className="mt-8 text-center">
-          <Link href={localePath(lang, PATHS.values)} className="btn btn-rouge rounded-carte">
+          <Link href={localePath(lang, PATHS.values)} className="btn btn-accueil">
             {labels.cta}
           </Link>
         </div>

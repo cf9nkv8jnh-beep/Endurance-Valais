@@ -54,12 +54,12 @@ export default async function Home() {
       <section className="section-y">
         <Reveal className="mx-auto max-w-7xl px-6 md:px-8">
           <h2 className="titre-section">{dict.home.coursesTitle}</h2>
-          <p className="mb-12 mt-4 text-lg text-gray-600">{t(dict.home.coursesIntro, { site: SITE.name })}</p>
+          <p className="mb-8 mt-3 text-lg text-gray-600">{t(dict.home.coursesIntro, { site: SITE.name })}</p>
 
           <CourseCarousel courses={list} labels={dict.carousel} cardLabels={cardLabels} />
 
-          <div className="mt-14 text-center">
-            <Link href={localePath(lang, PATHS.courses)} className="btn btn-noir">
+          <div className="mt-8 text-center">
+            <Link href={localePath(lang, PATHS.courses)} className="btn btn-accueil">
               {dict.home.seeAllCourses}
             </Link>
           </div>

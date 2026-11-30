@@ -25,6 +25,5 @@ export const PATHS = {
   contact: "/contact",
   partners: "/partenaires",
   sponsors: "/partenaires#sponsors",
-  join: "/rejoindre",
   account: "/compte",
 };
