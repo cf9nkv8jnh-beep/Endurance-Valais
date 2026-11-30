@@ -22,7 +22,7 @@ export default async function PartnersPage() {
   const text = dict.partnersPage;
 
   return (
-    <main className="motif bg-white text-black">
+    <main>
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-8">
         <h1 className="mb-16 text-4xl md:text-6xl">{text.title}</h1>
 
@@ -67,7 +67,7 @@ export default async function PartnersPage() {
         </section>
 
         {/* 2. Nos sponsors */}
-        <section id="sponsors" aria-labelledby="sponsors-title" className="mt-24 scroll-mt-24 border-t border-gray-200 pt-16">
+        <section id="sponsors" aria-labelledby="sponsors-title" className="mt-24 scroll-mt-24">
           <h2 id="sponsors-title" className="mb-3 text-3xl md:text-4xl">
             {text.sponsorsTitle}
           </h2>
@@ -88,7 +88,7 @@ export default async function PartnersPage() {
         </section>
 
         {/* Sous les deux sections : devenir partenaire → page Contact (e-mail + formulaire) */}
-        <div className="mt-16 border-t border-gray-200 pt-12 text-center">
+        <div className="mt-12 text-center">
           <Link
             href={localePath(lang, PATHS.contact)}
             className="btn btn-noir"

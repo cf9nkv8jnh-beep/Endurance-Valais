@@ -50,10 +50,10 @@ export default function CourseCard({
           className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
         />
 
-        {/* Badge : « Inscriptions ouvertes » (rouge) ou « Complet » (gris foncé) */}
+        {/* Badge : « Inscriptions ouvertes » (vert) ou « Complète » (rouge) */}
         <span
           className={`absolute left-3 top-3 rounded-carte px-2.5 py-1 text-[11px] uppercase tracking-wide text-white shadow-sm ${
-            course.status === "open" ? "bg-rouge" : "bg-neutral-700"
+            course.status === "open" ? "bg-vert" : "bg-rouge"
           }`}
         >
           {course.status === "open" ? labels.statusOpen : labels.statusFull}
@@ -61,13 +61,8 @@ export default function CourseCard({
       </div>
 
       <div className="flex flex-1 flex-col px-4 pb-10 pt-3">
-        <p className="flex flex-wrap items-center gap-x-2 text-xs">
+        <p className="text-xs">
           <span className="rounded-carte bg-black px-2 py-0.5 uppercase text-white">{course.dateLabel}</span>
-          {course.provisional && (
-            <span className="text-gray-600 transition-colors duration-[250ms] group-hover:text-gray-300 group-has-[:focus-visible]:text-gray-300">
-              {course.provisional}
-            </span>
-          )}
         </p>
         <h3 className={`mt-1.5 text-lg ${highlightClass}`}>{course.name}</h3>
         <p className="mt-0.5 flex items-center gap-1.5 text-sm">
@@ -76,10 +71,10 @@ export default function CourseCard({
         </p>
       </div>
 
-      {/* Bas de carte : lien + flèche dans l'angle (décoratif, le lien couvre la carte) */}
+      {/* Bas de carte : lien + flèche rouge dans l'angle (décoratif, le lien couvre la carte) */}
       <div aria-hidden className="absolute bottom-0 right-0 flex items-center gap-4 text-xs uppercase tracking-wide">
         <span className={highlightClass}>{labels.details}</span>
-        <span className="flex h-9 w-12 items-center justify-center bg-black text-white transition-colors duration-[250ms] [clip-path:polygon(25%_0,100%_0,100%_100%,0_100%)] group-hover:bg-white group-hover:text-black group-has-[:focus-visible]:bg-white group-has-[:focus-visible]:text-black">
+        <span className="flex h-9 w-12 items-center justify-center bg-rouge text-white transition-colors duration-[250ms] [clip-path:polygon(25%_0,100%_0,100%_100%,0_100%)] group-hover:bg-rouge-survol group-has-[:focus-visible]:bg-rouge-survol">
           <ChevronRight className="ml-2 h-5 w-5" />
         </span>
       </div>

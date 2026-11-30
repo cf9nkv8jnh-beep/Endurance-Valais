@@ -51,7 +51,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={lang} data-scroll-behavior="smooth" className={`${police.variable} ${titres.variable} ${chrono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-black font-sans text-white">
         <Header lang={lang} nav={dict.nav} distances={distances} />
-        <div className="flex-1">{children}</div>
+        {/* Fond unique du site (blanc + motif), posé une seule fois : les sections sont transparentes */}
+        <div className="motif flex-1 bg-white text-black">{children}</div>
         <Footer />
         <ImageReveal />
       </body>

@@ -88,8 +88,7 @@
     "moreInfoSoon": "Weitere Informationen zu diesem Lauf folgen bald.",
     "backToAll": "← Alle Läufe",
     "statusOpen": "Anmeldung offen",
-    "statusFull": "Ausgebucht",
-    "provisionalDate": "provisorisches Datum"
+    "statusFull": "Ausgebucht"
   },
   "carousel": {
     "label": "Unsere Läufe",

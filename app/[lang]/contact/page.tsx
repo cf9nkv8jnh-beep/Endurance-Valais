@@ -12,7 +12,7 @@ export default async function ContactPage() {
   const { contact } = await getDictionary();
 
   return (
-    <main className="motif bg-white px-6 py-24 text-black">
+    <main className="px-6 py-24">
       <div className="mx-auto max-w-2xl">
         <h1 className="mb-4 text-4xl md:text-6xl">{contact.title}</h1>
         <p className="mb-12 text-lg text-gray-600">{contact.intro}</p>

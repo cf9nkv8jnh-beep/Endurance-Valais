@@ -14,7 +14,7 @@ export default async function AboutPage() {
   const { about, why } = await getDictionary();
 
   return (
-    <main className="motif bg-white text-black">
+    <main>
       <HashScroll />
 
       {/* 1. Comment est né le projet */}
@@ -29,7 +29,7 @@ export default async function AboutPage() {
       </section>
 
       {/* 2. Nos valeurs : une sous-partie par valeur (photos et ancres : data/values.ts) */}
-      <section id="valeurs" className="motif scroll-mt-20 border-t border-gray-200 bg-gray-50 py-24">
+      <section id="valeurs" className="scroll-mt-20 pb-24 pt-8">
         <div className="mx-auto max-w-6xl px-6 md:px-8">
           <h2 className="mb-5 text-4xl md:text-6xl">{about.valuesTitle}</h2>
           <p className="mb-16 max-w-2xl text-lg text-gray-700">{t(about.valuesIntro, { site: SITE.name })}</p>

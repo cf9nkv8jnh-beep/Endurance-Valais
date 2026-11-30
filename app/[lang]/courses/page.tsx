@@ -19,7 +19,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   const dict = await getDictionary();
 
   return (
-    <main className="motif min-h-screen bg-white text-black">
+    <main className="min-h-screen">
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-8">
         <h1 className="mb-4 text-4xl md:text-6xl">
           {dict.coursesPage.title}
@@ -44,7 +44,7 @@ async function FilteredCourses({ searchParams }: { searchParams: SearchParams })
   const base = localePath(lang, PATHS.courses);
 
   const list = sortCourses(filterCourses(courses, { type, lieu }), today).map((c) =>
-    toSummary(c, { today, lang, provisionalLabel: dict.course.provisionalDate }),
+    toSummary(c, { today, lang }),
   );
   const cardLabels = {
     details: dict.course.details,

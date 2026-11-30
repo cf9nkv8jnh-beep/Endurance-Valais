@@ -14,7 +14,7 @@ export default async function NewsPage() {
   const articles = [...ARTICLES].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <main className="motif min-h-screen bg-white text-black">
+    <main className="min-h-screen">
       <div className="mx-auto max-w-7xl px-6 py-16 md:px-8">
         <h1 className="mb-4 text-4xl md:text-6xl">{newsPage.title}</h1>
         <p className="mb-10 text-lg text-gray-600">{newsPage.intro}</p>

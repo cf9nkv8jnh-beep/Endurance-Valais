@@ -47,7 +47,7 @@ export default async function CoursePage({ params }: { params: Params }) {
   const distances = formatDistances(course, lang, dict.course.loops);
 
   return (
-    <main className="motif bg-white text-black">
+    <main>
       <div data-reveal-img="" suppressHydrationWarning className="relative h-[50vh] min-h-80">
         <Image
           src={course.image ?? DEFAULT_IMAGE}
@@ -65,7 +65,6 @@ export default async function CoursePage({ params }: { params: Params }) {
               {formatDate(course, lang)}
             </span>
           </p>
-          {course.dateProvisoire && <p className="mt-1.5 text-xs text-gray-300">{dict.course.provisionalDate}</p>}
           <h1 className="mt-3 text-4xl md:text-6xl">{course.name}</h1>
           <p className="mt-3 flex items-center gap-2 text-lg">
             <MapPin aria-hidden className="h-5 w-5" strokeWidth={1.5} />

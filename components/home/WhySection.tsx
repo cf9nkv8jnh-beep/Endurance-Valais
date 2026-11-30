@@ -10,13 +10,13 @@ import type { Dictionary } from "@/i18n/dictionaries";
 /**
  * Section « Pourquoi Endurance Valais ? » : nos 4 valeurs, en cartes photo verticales aux coins
  * arrondis (--rayon-valeurs). La flèche ouvre la valeur sur la page À propos.
- * Photos et ancres : data/values.ts. Fond : variable --gris-section (app/globals.css).
+ * Photos et ancres : data/values.ts. Sans fond propre : laisse voir le fond unique du site.
  */
 export default function WhySection({ lang, labels }: { lang: Locale; labels: Dictionary["why"] }) {
   return (
-    <section className="bg-gris-section py-12 text-white">
+    <section className="pb-16">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
-        <h2 className="mb-8 text-4xl md:text-5xl">{t(labels.title, { site: SITE.name })}</h2>
+        <h2 className="mb-8 text-4xl text-black md:text-5xl">{t(labels.title, { site: SITE.name })}</h2>
 
         {/* 4 cartes : une ligne sur ordinateur, défilement horizontal sur mobile */}
         <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
@@ -43,7 +43,7 @@ export default function WhySection({ lang, labels }: { lang: Locale; labels: Dic
                 </div>
                 {/* Dégradé pour la lisibilité du titre */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                <div className="absolute inset-x-0 bottom-0 flex items-end text-white justify-between gap-3 p-5">
                   <h3 className="text-xl">{item.title}</h3>
                   <span
                     aria-hidden
@@ -64,7 +64,7 @@ export default function WhySection({ lang, labels }: { lang: Locale; labels: Dic
         </ul>
 
         <div className="mt-8 text-center">
-          <Link href={localePath(lang, PATHS.values)} className="btn btn-contour-blanc">
+          <Link href={localePath(lang, PATHS.values)} className="btn btn-rouge rounded-carte">
             {labels.cta}
           </Link>
         </div>

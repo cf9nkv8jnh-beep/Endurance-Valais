@@ -13,7 +13,7 @@ export default async function AccountPage() {
   const { account } = await getDictionary();
 
   return (
-    <main className="motif bg-gray-50 px-6 py-20 text-black">
+    <main className="px-6 py-20">
       <div className="mx-auto max-w-md rounded-carte border border-gray-200 bg-white p-8 shadow-sm sm:p-10">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <Logo className="h-12 text-rouge" />

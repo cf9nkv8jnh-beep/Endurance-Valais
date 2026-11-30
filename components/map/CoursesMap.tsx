@@ -28,7 +28,6 @@ const escapeHtml = (s: string) =>
 const popupHtml = (c: CourseSummary, detailsLabel: string) => `
   <p style="margin:0;font-size:14px;font-weight:600">${escapeHtml(c.name)}</p>
   <p style="margin:4px 0 0;font-size:12px;color:#4b5563">${escapeHtml(c.dateLabel)} · ${escapeHtml(c.place)}</p>
-  ${c.provisional ? `<p style="margin:2px 0 0;font-size:11px;color:#6b7280">${escapeHtml(c.provisional)}</p>` : ""}
   <a href="${c.href}" data-internal style="display:inline-block;margin-top:8px;font-size:12px;text-transform:uppercase;color:#000">
     ${escapeHtml(detailsLabel)} →
   </a>`;

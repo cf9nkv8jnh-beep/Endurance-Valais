@@ -39,8 +39,6 @@ export type HeroSlide = {
   title: string;
   /** Ligne sous le titre (ex. date et lieu de la prochaine course). */
   details?: string;
-  /** Petite mention grise sous les détails (ex. « date provisoire »). */
-  note?: string;
   button: string;
   href: string;
 };
@@ -141,7 +139,6 @@ export default function HeroCarousel({ slides, labels }: { slides: HeroSlide[]; 
           <p className="font-titres text-xl uppercase tracking-[0.04em] text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] md:text-3xl">{current.kicker}</p>
           <h2 className="mt-2 text-[clamp(2.75rem,7vw,6.5rem)]">{current.title}</h2>
           {current.details && <p className="mt-5 text-xl text-white/90 md:text-2xl">{current.details}</p>}
-          {current.note && <p className="mt-1 text-sm text-gray-300">{current.note}</p>}
           <Link href={current.href} className="btn btn-clair mt-9 px-8 py-5 text-sm md:px-12 md:py-6 md:text-base">
             {current.button}
             <ChevronRight aria-hidden className="h-5 w-5 shrink-0" />

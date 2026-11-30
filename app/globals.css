@@ -4,7 +4,7 @@
    RÉGLAGES DU SITE : modifie ces valeurs, tout le site suit.
    ============================================================================ */
 :root {
-  /* Le rouge du site : logo, badge « Inscriptions ouvertes », chiffres du compte à rebours,
+  /* Le rouge du site : logo, badge « Complète », flèches des cartes, chiffres du compte à rebours,
      section « Crée ton compte » (et messages d'erreur des formulaires) */
   --rouge: #c8102e;
   /* Couleur des liens de la barre de navigation au survol */
@@ -19,16 +19,21 @@
   /* Cartes de courses : fond, et couleur du titre et du lien au survol */
   --gris-carte: #e4e4e4;
   --gris-carte-survol: #1c1c1c;
+  /* Flèche des cartes au survol (rouge un peu plus clair, visible sur le fond sombre) */
+  --rouge-survol: #e5203f;
+  /* Badge « Inscriptions ouvertes » */
+  --vert: #17803c;
   --jaune: #ffd400;
 
-  /* Bande du compte à rebours et section « Pourquoi Endurance Valais ? » */
-  --gris-compte: #454545;
-  --gris-section: #6e6e6e;
+  /* Compte à rebours (bande noire) : écran gris derrière les chiffres, et rouge lumineux des chiffres
+     (plus clair que --rouge, qui serait illisible sur ce gris) */
+  --gris-compte: #3a3a3a;
+  --rouge-chrono: #ff4655;
 
   /* Barre de navigation : panneaux des menus déroulants et menu burger */
   --gris-menu: #2a2a2a;
 
-  /* Motif « veines du bois » des sections à fond blanc : public/images/motif-bois.svg.
+  /* Motif « veines du bois » du fond de page : public/images/motif-veines.svg.
      Couleur et opacité des lignes réglables ici. */
   --couleur-motif: #e6e6e6;
   --opacite-motif: 0.6;
@@ -58,8 +63,9 @@
   --color-gris-carte: var(--gris-carte);
   --color-gris-carte-survol: var(--gris-carte-survol);
   --color-jaune: var(--jaune);
+  --color-vert: var(--vert);
+  --color-rouge-survol: var(--rouge-survol);
   --color-gris-compte: var(--gris-compte);
-  --color-gris-section: var(--gris-section);
   /* Classe rounded-carte (cartes, photos, badges), réglée par --rayon */
   --radius-carte: var(--rayon);
   --radius-valeur: var(--rayon-valeurs);
@@ -131,6 +137,16 @@
     border-color: #d9d9d9;
   }
 }
+/* Plein rouge */
+@utility btn-rouge {
+  background-color: var(--rouge);
+  border-color: var(--rouge);
+  color: white;
+  &:hover {
+    background-color: var(--color-rouge-fonce);
+    border-color: var(--color-rouge-fonce);
+  }
+}
 /* Plein noir */
 @utility btn-noir {
   background-color: black;
@@ -169,8 +185,8 @@
   }
 }
 
-/* Motif d'arrière-plan : ajouter la classe `motif` à une section à fond blanc ou gris clair.
-   Il se place DERRIÈRE le contenu (texte, photos, vidéos) et ne capte pas les clics. */
+/* Fond unique du site : motif « veines du bois », posé une seule fois sur le conteneur de page
+   (app/[lang]/layout.tsx). Il reste derrière le contenu et ne capte pas les clics. */
 @utility motif {
   position: relative;
   isolation: isolate;
@@ -181,8 +197,8 @@
     z-index: -1;
     /* Le SVG sert de « pochoir » : la couleur des lignes vient de --couleur-motif */
     background-color: var(--couleur-motif);
-    -webkit-mask-image: url("/images/motif-bois.svg");
-    mask-image: url("/images/motif-bois.svg");
+    -webkit-mask-image: url("/images/motif-veines.svg");
+    mask-image: url("/images/motif-veines.svg");
     -webkit-mask-size: var(--taille-motif);
     mask-size: var(--taille-motif);
     -webkit-mask-repeat: repeat;
@@ -198,8 +214,8 @@
   font-size: clamp(1.5rem, 4.4vw, 3.5rem);
   line-height: 1;
   white-space: nowrap;
-  color: var(--rouge);
-  text-shadow: 0 0 12px color-mix(in srgb, var(--rouge) 60%, transparent);
+  color: var(--rouge-chrono);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--rouge-chrono) 60%, transparent);
 }
 
 /* Motif sombre des menus déroulants et du menu burger (classe `motif-sombre`).
@@ -213,8 +229,8 @@
     inset: 0;
     z-index: -1;
     background-color: var(--couleur-motif-sombre);
-    -webkit-mask-image: url("/images/motif-bois.svg");
-    mask-image: url("/images/motif-bois.svg");
+    -webkit-mask-image: url("/images/motif-veines.svg");
+    mask-image: url("/images/motif-veines.svg");
     -webkit-mask-size: var(--taille-motif);
     mask-size: var(--taille-motif);
     -webkit-mask-repeat: repeat;

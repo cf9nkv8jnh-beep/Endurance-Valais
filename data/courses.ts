@@ -16,9 +16,9 @@ export type Course = {
   place?: string;
   /** Date au format AAAA-MM-JJ (utilisée par le compte à rebours et la « prochaine course »). */
   date: string;
-  /** true = date non confirmée : « date provisoire » s'affiche sous la date. */
+  /** true = date non confirmée : non affiché pour l'instant (à réutiliser plus tard). */
   dateProvisoire?: boolean;
-  /** true = plus de place : badge « Complet » (automatique quand la date est passée). */
+  /** true = plus de place : badge « Complète » (automatique quand la date est passée). */
   complet?: boolean;
   /** Heure de départ (HH:MM, heure suisse). Sans heure : début de la journée. */
   startTime?: string;
@@ -322,7 +322,7 @@ export function featuredCourse(today: string): Course {
 export type RegistrationStatus = "open" | "full";
 
 /**
- * Badge d'une course : « Complet » si sa date est passée ou si `complet` est à true,
+ * Badge d'une course : « Complète » si sa date est passée ou si `complet` est à true,
  * sinon « Inscriptions ouvertes ». `today` au format AAAA-MM-JJ (voir lib/today.ts).
  */
 export function registrationStatus(course: Course, today: string): RegistrationStatus {
@@ -336,8 +336,6 @@ export type CourseSummary = {
   name: string;
   place: string;
   dateLabel: string;
-  /** « date provisoire » (traduit) si la date n'est pas confirmée. */
-  provisional?: string;
   /** Date (AAAA-MM-JJ) et heure de départ, si connue. */
   date: string;
   startTime?: string;
@@ -350,7 +348,7 @@ export type CourseSummary = {
 
 export function toSummary(
   course: Course,
-  { today, lang, provisionalLabel }: { today: string; lang: Locale; provisionalLabel: string },
+  { today, lang }: { today: string; lang: Locale },
 ): CourseSummary {
   return {
     slug: course.slug,
@@ -358,7 +356,6 @@ export function toSummary(
     name: course.name,
     place: placeLabel(course),
     dateLabel: formatDate(course, lang),
-    provisional: course.dateProvisoire ? provisionalLabel : undefined,
     date: course.date,
     startTime: course.startTime,
     coords: course.coords,

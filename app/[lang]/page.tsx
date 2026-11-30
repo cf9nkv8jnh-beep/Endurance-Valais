@@ -14,7 +14,7 @@ import { getToday } from "@/lib/today";
 
 export default async function Home() {
   const [lang, dict, today] = await Promise.all([getLocale(), getDictionary(), getToday()]);
-  const summarize = (c: Course) => toSummary(c, { today, lang, provisionalLabel: dict.course.provisionalDate });
+  const summarize = (c: Course) => toSummary(c, { today, lang });
   const list = sortCourses(courses, today).map(summarize);
   const cardLabels = {
     details: dict.course.details,
@@ -30,7 +30,6 @@ export default async function Home() {
       kicker: dict.hero.nextRace.kicker,
       title: featured.name,
       details: `${featured.dateLabel} · ${featured.place}`,
-      note: featured.provisional,
       button: dict.course.details,
       href: featured.href,
     },
@@ -52,7 +51,7 @@ export default async function Home() {
       <Countdown courses={list.filter((c) => !c.past)} labels={dict.countdown} />
 
       {/* 3. Carrousel des courses */}
-      <section className="section-y motif bg-gray-50 text-black">
+      <section className="section-y">
         <Reveal className="mx-auto max-w-7xl px-6 md:px-8">
           <h2 className="titre-section">{dict.home.coursesTitle}</h2>
           <p className="mb-12 mt-4 text-lg text-gray-600">{t(dict.home.coursesIntro, { site: SITE.name })}</p>
@@ -67,7 +66,7 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      {/* 4. Valeurs (fond gris) */}
+      {/* 4. Valeurs */}
       <WhySection lang={lang} labels={dict.why} />
 
       {/* 5. Crée ton compte : photo + bloc rouge */}

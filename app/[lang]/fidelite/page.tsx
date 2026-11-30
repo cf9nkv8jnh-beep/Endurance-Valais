@@ -32,7 +32,7 @@ export default async function LoyaltyPage() {
   const categoryLabel = (id: string) => dict.categories[id as keyof typeof dict.categories] ?? id;
 
   return (
-    <main className="motif bg-white text-black">
+    <main>
       {/* 1. Introduction */}
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center">
         <p className="mb-4 text-xs uppercase tracking-[0.3em] text-gray-500">{dict.nav.about}</p>
@@ -42,7 +42,7 @@ export default async function LoyaltyPage() {
       </section>
 
       {/* 2. Comment gagner des points */}
-      <section className="border-t border-gray-200 py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <h2 className={sectionTitle}>{text.pointsTitle}</h2>
           <p className="mb-10 text-gray-600">{text.perFinish}</p>
@@ -81,7 +81,7 @@ export default async function LoyaltyPage() {
       </section>
 
       {/* 3. Les niveaux : 3 cartes */}
-      <section className="motif border-t border-gray-200 bg-gray-50 py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <h2 className={`${sectionTitle} mb-10`}>{text.levelsTitle}</h2>
           <ol className="grid gap-6 md:grid-cols-3">
@@ -118,7 +118,7 @@ export default async function LoyaltyPage() {
       </section>
 
       {/* 4. Accès anticipé aux inscriptions + autres avantages, par niveau */}
-      <section className="border-t border-gray-200 py-20">
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <h2 className={sectionTitle}>{text.earlyTitle}</h2>
           <p className="mb-10 max-w-2xl text-gray-600">{text.earlyIntro}</p>
@@ -150,7 +150,7 @@ export default async function LoyaltyPage() {
       </section>
 
       {/* 5. Défi Valais */}
-      <section className="border-t border-gray-200 bg-black py-20 text-white">
+      <section className="mt-6 bg-black py-20 text-white">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <h2 className={`${sectionTitle} text-gray-400`}>{text.challengeTitle}</h2>
           <p className="my-6 inline-block border border-white px-6 py-3 text-2xl font-bold uppercase tracking-[0.3em] md:text-3xl">
