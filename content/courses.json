@@ -1,10 +1,11 @@
 [
   {
     "slug": "trail-des-dents-du-midi",
-    "name": "Trail des Dents du Midi",
+    "name": "trail de bamois",
     "commune": "Champéry",
     "date": "2026-09-19",
-    "distances": [],
+    "dateProvisoire": false,
+    "complet": false,
     "latitude": 46.1775,
     "longitude": 6.8697,
     "image": "/images/courses/sommet-haute-montagne.jpg",
@@ -21,6 +22,7 @@
     "commune": "Ovronnaz",
     "date": "2027-09-06",
     "dateProvisoire": true,
+    "complet": false,
     "distances": [
       9,
       60
@@ -40,6 +42,8 @@
     "name": "Trail du Vélan",
     "commune": "Bourg-Saint-Pierre",
     "date": "2026-07-18",
+    "dateProvisoire": false,
+    "complet": false,
     "distances": [
       6.8,
       15,
@@ -62,7 +66,7 @@
     "commune": "Fully",
     "date": "2027-09-19",
     "dateProvisoire": true,
-    "distances": [],
+    "complet": false,
     "latitude": 46.1386,
     "longitude": 7.1137,
     "image": "/images/courses/chemin-vignes.jpg",
@@ -79,20 +83,21 @@
     "commune": "Grône",
     "date": "2027-05-22",
     "dateProvisoire": true,
-    "organizer": {
-      "name": "Ski-Club de Grône"
-    },
+    "complet": false,
     "distances": [
       33
     ],
+    "elevationGain": 2200,
     "latitude": 46.2493,
     "longitude": 7.4592,
-    "elevationGain": 2200,
     "image": "/images/courses/foret.jpg",
     "description": {
       "fr": "Quatre courses jusqu'à 33 km et 2200 m de dénivelé, organisées par le Ski-Club de Grône.",
       "de": "Vier Läufe bis 33 km und 2200 Höhenmeter, organisiert vom Ski-Club Grône.",
       "en": "Four races of up to 33 km and 2,200 m of elevation gain, organised by the Grône Ski Club."
+    },
+    "organizer": {
+      "name": "Ski-Club de Grône"
     },
     "notes": "Date provisoire. Édition 2026 : 22-23 mai. Ajouter les 3 autres parcours."
   },
@@ -102,7 +107,8 @@
     "commune": "Evionnaz",
     "place": "Evionnaz, Mex et Les Planets",
     "date": "2026-08-15",
-    "distances": [],
+    "dateProvisoire": false,
+    "complet": false,
     "latitude": 46.1815,
     "longitude": 7.0233,
     "image": "/images/courses/village-montagne.jpg",
@@ -119,14 +125,16 @@
     "commune": "Haute-Nendaz",
     "place": "Haute-Nendaz (Plaine des Ecluses)",
     "date": "2026-08-29",
+    "dateProvisoire": false,
+    "complet": false,
     "distances": [
       15.5,
       30,
       42
     ],
+    "elevationGain": 3500,
     "latitude": 46.1795,
     "longitude": 7.293,
-    "elevationGain": 3500,
     "image": "/images/courses/alpage.jpg",
     "description": {
       "fr": "Des parcours de 15,5 km, 30 km et 42 km (3500 m de dénivelé pour le plus long), ainsi que des courses pour enfants.",
@@ -139,7 +147,8 @@
     "name": "Trail des Châteaux",
     "commune": "Sion",
     "date": "2026-12-05",
-    "distances": [],
+    "dateProvisoire": false,
+    "complet": false,
     "latitude": 46.2347,
     "longitude": 7.3648,
     "image": "/images/courses/sion-valere-tourbillon.jpg",
@@ -159,12 +168,13 @@
     "commune": "Saillon",
     "date": "2027-10-17",
     "dateProvisoire": true,
+    "complet": false,
     "distances": [
       6.7
     ],
+    "format": "backyard",
     "latitude": 46.1712,
     "longitude": 7.1873,
-    "format": "backyard",
     "image": "/images/courses/lac.jpg",
     "description": {
       "fr": "Des boucles de 6,7 km.",
