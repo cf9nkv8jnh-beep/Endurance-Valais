@@ -1,0 +1,51 @@
+# Mise en ligne automatique sur GitHub Pages (gratuit).
+# - à chaque modification de la branche main (y compris depuis la page admin Pages CMS) ;
+# - chaque nuit, pour mettre à jour « prochaine course » et les badges « Complète » ;
+# - à la demande : onglet Actions → « Mettre le site en ligne » → Run workflow.
+name: Mettre le site en ligne
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *" # 3h UTC, soit 4h ou 5h en Suisse
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - run: npm run build
+        env:
+          # Sous-dossier du site (ex. /Endurance-Valais), vide avec un nom de domaine
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

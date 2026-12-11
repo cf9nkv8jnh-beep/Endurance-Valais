@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Endurance Valais</title>
+  <script>
+    // Choix de la langue : celle mémorisée (sélecteur de langue), sinon celle du navigateur, sinon le français.
+    (function () {
+      var langs = ["fr", "de", "en"];
+      var saved = (document.cookie.match(/(?:^|; )NEXT_LOCALE=([a-z]{2})/) || [])[1];
+      var browser = (navigator.language || "").slice(0, 2).toLowerCase();
+      var lang = langs.indexOf(saved) >= 0 ? saved : langs.indexOf(browser) >= 0 ? browser : "fr";
+      location.replace("./" + lang + "/" + location.search + location.hash);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=./fr/"></noscript>
+</head>
+<body><a href="./fr/">Endurance Valais</a></body>
+</html>
