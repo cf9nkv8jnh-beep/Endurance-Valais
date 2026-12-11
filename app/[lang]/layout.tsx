@@ -37,6 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: SITE.name, template: `%s · ${SITE.name}` },
     description: t(dict.meta.description, { site: SITE.name }),
+    // Site de démonstration : on demande aux moteurs de recherche de ne pas l'indexer.
+    robots: { index: false, follow: false },
   };
 }
 

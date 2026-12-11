@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import { partners } from "@/data/courses";
-import { PATHS } from "@/data/site";
-import { localePath } from "@/i18n/config";
+import { PATHS, SITE } from "@/data/site";
+import { localePath, t } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,7 +31,7 @@ export default async function PartnersPage() {
           <h2 id="partners-title" className="mb-3 text-3xl md:text-4xl">
             {text.partnersTitle}
           </h2>
-          <p className="mb-10 text-gray-600">{text.partnersIntro}</p>
+          <p className="mb-10 text-gray-600">{t(text.partnersIntro, { site: SITE.name })}</p>
 
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {partners.map((p, i) => (
