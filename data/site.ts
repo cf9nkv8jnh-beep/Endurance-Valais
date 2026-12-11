@@ -1,12 +1,9 @@
+import siteData from "@/content/site.json";
+
 // Réglages généraux du site. Les textes affichés sont dans /dictionaries (fr, de, en).
 
-export const SITE = {
-  name: "Endurance Valais",
-  // TODO : remplace par l'URL réelle de ton compte
-  instagram: "https://instagram.com/",
-  // TODO : remplace par ta vraie adresse e-mail
-  email: "contact@endurance-valais.ch",
-};
+// Nom, Instagram et e-mail : content/site.json (modifiable depuis la page admin Pages CMS).
+export const SITE: { name: string; instagram: string; email: string } = siteData;
 
 /** Filtre par commune (?lieu=…) : il fonctionne toujours, true l'affiche sur la page des courses. */
 export const SHOW_LOCATION_FILTER: boolean = false;

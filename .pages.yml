@@ -1,0 +1,181 @@
+# Page admin du site (Pages CMS : https://app.pagescms.org)
+# Elle modifie les fichiers de content/ et les images de public/images/.
+# Chaque enregistrement crée un commit sur GitHub, et l'hébergeur remet le site à jour.
+
+media:
+  - name: images
+    label: Photos
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, svg]
+    rename: safe
+
+content:
+  - name: courses
+    label: Courses
+    type: file
+    path: content/courses.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name} ({date})"
+    fields:
+      - name: slug
+        label: Adresse de la page
+        type: string
+        required: true
+        description: "Minuscules et tirets, sans accent (ex. **trail-du-velan**). Ne pas changer une fois publiée."
+      - name: name
+        label: Nom de la course
+        type: string
+        required: true
+      - name: commune
+        label: Commune
+        type: string
+        required: true
+        description: Sert au filtre par lieu.
+      - name: place
+        label: Lieu affiché (si différent de la commune)
+        type: string
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: dateProvisoire
+        label: Date pas encore confirmée
+        type: boolean
+      - name: startTime
+        label: Heure de départ (HH:MM)
+        type: string
+      - name: complet
+        label: Complète (plus de place)
+        type: boolean
+      - name: distances
+        label: Distances (km)
+        type: number
+        list: true
+      - name: format
+        label: Format spécial
+        type: select
+        options:
+          values:
+            - { value: backyard, label: Backyard }
+      - name: elevationGain
+        label: Dénivelé positif du plus long parcours (m)
+        type: number
+      - name: latitude
+        label: Latitude
+        type: number
+        required: true
+        description: "Clic droit sur Google Maps → la 1re valeur (ex. 46.1775)"
+      - name: longitude
+        label: Longitude
+        type: number
+        required: true
+        description: "La 2e valeur (ex. 6.8697)"
+      - name: image
+        label: Photo
+        type: image
+        description: Les courses avec une photo apparaissent dans le carrousel de l'accueil.
+      - name: imagePosition
+        label: Cadrage de la photo
+        type: string
+        description: 'Optionnel, ex. "45% 75%". Vide = centrée.'
+      - name: description
+        label: Description
+        type: object
+        fields:
+          - { name: fr, label: Français, type: text }
+          - { name: de, label: Deutsch, type: text }
+          - { name: en, label: English, type: text }
+      - name: organizer
+        label: Organisateur (page Partenaires)
+        type: object
+        fields:
+          - { name: name, label: Nom, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: url, label: Site web, type: string }
+      - name: registrationOpens
+        label: Ouverture des inscriptions
+        type: string
+        description: '"AAAA-MM-JJ" ou "AAAA-MM-JJTHH:MM", heure suisse.'
+      - name: credit
+        label: Crédit photo
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: author, label: Auteur, type: string }
+          - { name: license, label: Licence, type: string }
+          - { name: licenseUrl, label: Lien de la licence, type: string }
+          - { name: source, label: Source, type: string }
+      - name: notes
+        label: Notes internes (jamais affichées)
+        type: text
+
+  - name: news
+    label: Actualités
+    type: file
+    path: content/news.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{date}"
+    fields:
+      - name: slug
+        label: Identifiant
+        type: string
+        required: true
+        description: "Minuscules et tirets (ex. **nouveau-site**)."
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: title
+        label: Titre
+        type: object
+        fields:
+          - { name: fr, label: Français, type: string }
+          - { name: de, label: Deutsch, type: string }
+          - { name: en, label: English, type: string }
+      - name: text
+        label: Texte
+        type: object
+        fields:
+          - { name: fr, label: Français, type: text }
+          - { name: de, label: Deutsch, type: text }
+          - { name: en, label: English, type: text }
+
+  - name: photos
+    label: Galerie photos
+    type: file
+    path: content/photos.json
+    list: true
+    fields:
+      - name: src
+        label: Photo
+        type: image
+        required: true
+      - name: alt
+        label: Description de la photo (accessibilité)
+        type: object
+        fields:
+          - { name: fr, label: Français, type: string }
+          - { name: de, label: Deutsch, type: string }
+          - { name: en, label: English, type: string }
+
+  - name: site
+    label: Réglages du site
+    type: file
+    path: content/site.json
+    fields:
+      - { name: name, label: Nom du site, type: string, required: true }
+      - { name: instagram, label: Lien Instagram, type: string }
+      - { name: email, label: E-mail de contact, type: string }

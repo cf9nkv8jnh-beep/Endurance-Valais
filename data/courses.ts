@@ -1,7 +1,9 @@
-// Source unique des courses : ajoute une entrée dans `courses`, et le carrousel,
+// Source unique des courses : ajoute une entrée dans content/courses.json, et le carrousel,
 // le compte à rebours, la carte, le menu et les filtres se mettent à jour tout seuls.
 
 import type { Credit } from "@/data/credits";
+import coursesData from "@/content/courses.json";
+import { cleanContent } from "@/lib/clean-content";
 import { dateLocales, localePath, t, type Locale } from "@/i18n/config";
 
 /** Texte dans les 3 langues du site. */
@@ -60,147 +62,19 @@ export type Organizer = {
 /** Photo utilisée quand une course n'a pas encore de photo. */
 export const DEFAULT_IMAGE = "/images/courses/placeholder.jpg";
 
-export const courses: Course[] = [
-  {
-    slug: "trail-des-dents-du-midi",
-    name: "Trail des Dents du Midi",
-    commune: "Champéry",
-    date: "2026-09-19",
-    distances: [], // TODO : distance(s) à compléter
-    coords: [46.1775, 6.8697],
-    image: "/images/courses/sommet-haute-montagne.jpg",
-    description: {
-      fr: "Une boucle de montagne organisée depuis plus de 50 ans.",
-      de: "Eine Bergrunde, die seit über 50 Jahren organisiert wird.",
-      en: "A mountain loop that has been held for more than 50 years.",
-    },
+/**
+ * Les courses sont dans content/courses.json (modifiable depuis la page admin Pages CMS).
+ * Dans le fichier, la position est en `latitude` / `longitude` (plus simple à remplir),
+ * et `notes` est un pense-bête interne jamais affiché sur le site.
+ */
+type CourseEntry = Omit<Course, "coords"> & { latitude: number; longitude: number; notes?: string };
+
+export const courses: Course[] = cleanContent(coursesData as CourseEntry[]).map(
+  ({ latitude, longitude, ...course }) => {
+    delete course.notes;
+    return { ...course, coords: [latitude, longitude] };
   },
-  {
-    slug: "defi-des-muverans",
-    name: "Défi des Muverans",
-    commune: "Ovronnaz",
-    date: "2027-09-06", // dernière édition connue : 6 septembre 2025
-    dateProvisoire: true,
-    distances: [9, 60],
-    coords: [46.1987, 7.1733],
-    image: "/images/courses/crete.jpg",
-    description: {
-      fr: "Un 60 km, un 60 km en relais et un 9 km.",
-      de: "Ein 60-km-Lauf, ein 60-km-Staffellauf und ein 9-km-Lauf.",
-      en: "A 60 km race, a 60 km relay and a 9 km race.",
-    },
-  },
-  {
-    slug: "trail-du-velan",
-    name: "Trail du Vélan",
-    commune: "Bourg-Saint-Pierre",
-    date: "2026-07-18",
-    distances: [6.8, 15, 21, 45], // TODO : vérifier les 2 distances intermédiaires
-    coords: [45.9497, 7.2083],
-    image: "/images/courses/neige-sommet.jpg",
-    description: {
-      fr: "Quatre parcours de 6,8 à 45 km, au pied du Mont Vélan et du Grand Combin.",
-      de: "Vier Strecken von 6,8 bis 45 km, am Fuss des Mont Vélan und des Grand Combin.",
-      en: "Four routes from 6.8 to 45 km, at the foot of Mont Vélan and the Grand Combin.",
-    },
-  },
-  {
-    slug: "trail-des-cabanes-fully-sorniot",
-    name: "Trail des Cabanes et Fully-Sorniot",
-    commune: "Fully",
-    date: "2027-09-19", // Fully-Sorniot 2026 : 19 septembre
-    dateProvisoire: true,
-    distances: [], // TODO : distance(s) à compléter
-    coords: [46.1386, 7.1137],
-    image: "/images/courses/chemin-vignes.jpg",
-    description: {
-      fr: "Un parcours à travers vignes, châtaigneraies et lacs autour de la montagne de Sorniot.",
-      de: "Eine Strecke durch Reben, Kastanienhaine und Seen rund um die Alp Sorniot.",
-      en: "A route through vineyards, chestnut groves and lakes around the Sorniot mountain.",
-    },
-  },
-  {
-    slug: "trail-de-bouzerou",
-    name: "Trail de Bouzerou",
-    commune: "Grône",
-    date: "2027-05-22", // édition 2026 : 22-23 mai
-    dateProvisoire: true,
-    organizer: { name: "Ski-Club de Grône" },
-    distances: [33], // TODO : ajouter les 3 autres parcours
-    elevationGain: 2200,
-    coords: [46.2493, 7.4592],
-    image: "/images/courses/foret.jpg",
-    description: {
-      fr: "Quatre courses jusqu'à 33 km et 2200 m de dénivelé, organisées par le Ski-Club de Grône.",
-      de: "Vier Läufe bis 33 km und 2200 Höhenmeter, organisiert vom Ski-Club Grône.",
-      en: "Four races of up to 33 km and 2,200 m of elevation gain, organised by the Grône Ski Club.",
-    },
-  },
-  {
-    slug: "trail-des-planets",
-    name: "Trail des Planets",
-    commune: "Evionnaz",
-    place: "Evionnaz, Mex et Les Planets",
-    date: "2026-08-15",
-    distances: [], // TODO : distances des 3 parcours
-    coords: [46.1815, 7.0233],
-    image: "/images/courses/village-montagne.jpg",
-    description: {
-      fr: "Trois parcours en montagne.",
-      de: "Drei Bergstrecken.",
-      en: "Three mountain routes.",
-    },
-  },
-  {
-    slug: "inalpe-dynafit-trail",
-    name: "Inalpe Dynafit 2.0 Trail",
-    commune: "Haute-Nendaz",
-    place: "Haute-Nendaz (Plaine des Ecluses)",
-    date: "2026-08-29",
-    distances: [15.5, 30, 42],
-    elevationGain: 3500,
-    coords: [46.1795, 7.293],
-    image: "/images/courses/alpage.jpg",
-    description: {
-      fr: "Des parcours de 15,5 km, 30 km et 42 km (3500 m de dénivelé pour le plus long), ainsi que des courses pour enfants.",
-      de: "Strecken von 15,5 km, 30 km und 42 km (3500 Höhenmeter für die längste) sowie Kinderläufe.",
-      en: "Routes of 15.5 km, 30 km and 42 km (3,500 m of elevation gain for the longest), plus races for children.",
-    },
-  },
-  {
-    slug: "trail-des-chateaux",
-    name: "Trail des Châteaux",
-    commune: "Sion",
-    date: "2026-12-05",
-    distances: [], // TODO : distance(s) à compléter
-    coords: [46.2347, 7.3648],
-    image: "/images/courses/sion-valere-tourbillon.jpg",
-    imagePosition: "47% 75%",
-    credit: {
-      title: "Valère et Tourbillon, Sion",
-      author: "Christian David",
-      license: "CC BY-SA 4.0",
-      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Val%C3%A8re_et_Tourbillon.jpg",
-    },
-  },
-  {
-    slug: "backyard-ultra",
-    name: "Backyard Ultra",
-    commune: "Saillon",
-    date: "2027-10-17", // édition d'automne 2026 : 17-18 octobre
-    dateProvisoire: true,
-    distances: [6.7],
-    format: "backyard",
-    coords: [46.1712, 7.1873],
-    image: "/images/courses/lac.jpg",
-    description: {
-      fr: "Des boucles de 6,7 km.",
-      de: "Runden von 6,7 km.",
-      en: "Loops of 6.7 km.",
-    },
-  },
-];
+);
 
 // ---------- Catégories (« Courses par type ») ----------
 // Les noms affichés sont dans les fichiers de traduction (clé "categories").
