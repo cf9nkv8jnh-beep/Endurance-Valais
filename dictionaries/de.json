@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "{site}: das Netzwerk der Walliser Ausdauerläufe. Treue belohnen, lokale Läufe stärken."
+    "description": "{site}: ein Führer durch die Walliser Ausdauerläufe. Treue belohnen, lokale Läufe stärken."
   },
   "nav": {
     "mainNav": "Hauptnavigation",
@@ -13,7 +13,7 @@
     "about": "Über uns",
     "ourValues": "Unsere Werte",
     "contact": "Kontakt",
-    "partners": "Partner",
+    "partners": "Veranstalter",
     "instagram": "Instagram (neuer Tab)",
     "language": "Sprache",
     "openMenu": "Menü öffnen",
@@ -77,7 +77,7 @@
   },
   "home": {
     "coursesTitle": "Unsere Läufe",
-    "coursesIntro": "Entdecke die Veranstaltungen des Netzwerks {site}.",
+    "coursesIntro": "Entdecke die auf {site} vorgestellten Läufe.",
     "seeAllCourses": "Alle Läufe ansehen"
   },
   "course": {
@@ -87,7 +87,7 @@
     "loops": "Runden von {km}",
     "moreInfoSoon": "Weitere Informationen zu diesem Lauf folgen bald.",
     "backToAll": "← Alle Läufe",
-    "statusOpen": "Anmeldung offen",
+    "statusOpen": "Bevorstehend",
     "statusFull": "Ausgebucht"
   },
   "carousel": {
@@ -151,11 +151,11 @@
   },
   "partnersPage": {
     "title": "Partner",
-    "partnersTitle": "Unsere Partner",
-    "partnersIntro": "Die Vereine und Veranstalter, die die Läufe unseres Katalogs möglich machen.",
+    "partnersTitle": "Die Veranstalter",
+    "partnersIntro": "Die Vereine und Veranstalter der auf dieser Website vorgestellten Läufe. Sie sind keine Partner von {site}.",
     "seeCourse": "Zum Lauf",
     "sponsorsTitle": "Unsere Sponsoren",
-    "sponsorsText": "Werde Sponsor unserer lokalen Läufe.",
+    "sponsorsText": "Möchtest du das Projekt unterstützen? Schreib uns.",
     "becomePartner": "Partner werden"
   },
   "loyalty": {
@@ -275,5 +275,8 @@
   "newsPage": {
     "title": "News",
     "intro": "Neuigkeiten folgen bald"
+  },
+  "demo": {
+    "notice": "Demo-Website. {site} ist weder mit den vorgestellten Läufen noch mit deren Veranstaltern verbunden. Daten und Angaben ohne Gewähr: Bitte immer die offizielle Website des jeweiligen Laufs konsultieren."
   }
 }

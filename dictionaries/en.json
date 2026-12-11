@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "{site}: the network of endurance races in Valais. Rewarding loyalty, strengthening local races."
+    "description": "{site}: a guide to endurance races in Valais. Rewarding loyalty, strengthening local races."
   },
   "nav": {
     "mainNav": "Main navigation",
@@ -13,7 +13,7 @@
     "about": "About",
     "ourValues": "Our values",
     "contact": "Contact",
-    "partners": "Partners",
+    "partners": "Organisers",
     "instagram": "Instagram (new tab)",
     "language": "Language",
     "openMenu": "Open menu",
@@ -77,7 +77,7 @@
   },
   "home": {
     "coursesTitle": "Our races",
-    "coursesIntro": "Discover the events of the {site} network.",
+    "coursesIntro": "Discover the races featured on {site}.",
     "seeAllCourses": "View all races"
   },
   "course": {
@@ -87,7 +87,7 @@
     "loops": "Loops of {km}",
     "moreInfoSoon": "More information about this race coming soon.",
     "backToAll": "← All races",
-    "statusOpen": "Registration open",
+    "statusOpen": "Upcoming",
     "statusFull": "Sold out"
   },
   "carousel": {
@@ -151,11 +151,11 @@
   },
   "partnersPage": {
     "title": "Partners",
-    "partnersTitle": "Our partners",
-    "partnersIntro": "The clubs and organisers who bring the races in our catalogue to life.",
+    "partnersTitle": "The organisers",
+    "partnersIntro": "The clubs and organisers of the races featured on this website. They are not partners of {site}.",
     "seeCourse": "View the race",
     "sponsorsTitle": "Our sponsors",
-    "sponsorsText": "Become a sponsor of our local races.",
+    "sponsorsText": "Would you like to support the project? Write to us.",
     "becomePartner": "Become a partner"
   },
   "loyalty": {
@@ -275,5 +275,8 @@
   "newsPage": {
     "title": "News",
     "intro": "News coming soon"
+  },
+  "demo": {
+    "notice": "Demo website. {site} is not affiliated with the races shown or their organisers. Dates and details are indicative only: always check each race's official website."
   }
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "{site} : le réseau des courses d'endurance valaisannes. Récompenser la fidélité, renforcer les courses locales."
+    "description": "{site} : un guide des courses d'endurance valaisannes. Récompenser la fidélité, renforcer les courses locales."
   },
   "nav": {
     "mainNav": "Navigation principale",
@@ -13,7 +13,7 @@
     "about": "À propos",
     "ourValues": "Nos valeurs",
     "contact": "Contact",
-    "partners": "Partenaires",
+    "partners": "Organisateurs",
     "instagram": "Instagram (nouvel onglet)",
     "language": "Langue",
     "openMenu": "Ouvrir le menu",
@@ -77,7 +77,7 @@
   },
   "home": {
     "coursesTitle": "Nos courses",
-    "coursesIntro": "Découvrez les événements du réseau {site}.",
+    "coursesIntro": "Découvrez les courses présentées sur {site}.",
     "seeAllCourses": "Voir toutes les courses"
   },
   "course": {
@@ -87,7 +87,7 @@
     "loops": "Boucles de {km}",
     "moreInfoSoon": "Plus d'informations sur cette course bientôt.",
     "backToAll": "← Toutes les courses",
-    "statusOpen": "Inscriptions ouvertes",
+    "statusOpen": "À venir",
     "statusFull": "Complète"
   },
   "carousel": {
@@ -151,11 +151,11 @@
   },
   "partnersPage": {
     "title": "Partenaires",
-    "partnersTitle": "Nos partenaires",
-    "partnersIntro": "Les clubs et organisateurs qui font vivre les courses de notre catalogue.",
+    "partnersTitle": "Les organisateurs",
+    "partnersIntro": "Les clubs et organisateurs des courses présentées sur ce site. Ils ne sont pas partenaires du projet {site}.",
     "seeCourse": "Voir la course",
     "sponsorsTitle": "Nos sponsors",
-    "sponsorsText": "Devenez sponsor de nos courses locales.",
+    "sponsorsText": "Vous souhaitez soutenir le projet ? Écrivez-nous.",
     "becomePartner": "Devenir partenaire"
   },
   "loyalty": {
@@ -275,5 +275,8 @@
   "newsPage": {
     "title": "News",
     "intro": "Les actualités arrivent bientôt"
+  },
+  "demo": {
+    "notice": "Site de démonstration. {site} n'est pas affilié aux courses présentées, ni à leurs organisateurs. Les dates et informations sont indicatives : consultez toujours le site officiel de chaque course."
   }
 }

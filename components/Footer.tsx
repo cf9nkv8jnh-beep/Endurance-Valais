@@ -67,6 +67,10 @@ export default async function Footer() {
 
   return (
     <footer className="bg-black text-gris-survol">
+      {/* Mention obligatoire tant que le site est une démonstration (voir dictionaries, clé "demo") */}
+      <p className="border-b border-white/10 px-4 py-4 text-center text-xs leading-relaxed sm:px-6">
+        {t(dict.demo.notice, { site: SITE.name })}
+      </p>
       <nav
         aria-label={footer.linksLabel}
         className="mx-auto grid max-w-[1600px] gap-x-10 gap-y-10 px-4 pb-12 pt-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 2xl:px-10"
