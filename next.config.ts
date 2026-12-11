@@ -1,20 +1,17 @@
 import type { NextConfig } from "next";
 
+// Site 100 % statique, hébergé gratuitement sur GitHub Pages.
+// `npm run build` produit le dossier out/, publié par .github/workflows/deploy.yml.
 const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+  images: {
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
+  },
   experimental: {
     agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
-  async redirects() {
-    return [
-      // L'ancienne page « Nos sponsors » est maintenant une section de la page Partenaires
-      {
-        source: "/:lang(fr|de|en)/sponsors",
-        destination: "/:lang/partenaires#sponsors",
-        permanent: false,
-      },
-    ];
   },
 };
 

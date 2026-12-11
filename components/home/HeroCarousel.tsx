@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { withBase } from "@/lib/base-path";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -192,7 +193,7 @@ function SlideVideo({ src, active, onFail }: { src: string; active: boolean; onF
   return (
     <video
       ref={ref}
-      src={src}
+      src={withBase(src)}
       muted
       loop
       playsInline

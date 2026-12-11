@@ -190,8 +190,8 @@
     z-index: -1;
     /* Le SVG sert de « pochoir » : la couleur des lignes vient de --couleur-motif */
     background-color: var(--couleur-motif);
-    -webkit-mask-image: url("/images/motif-veines.svg");
-    mask-image: url("/images/motif-veines.svg");
+    -webkit-mask-image: url("../public/images/motif-veines.svg");
+    mask-image: url("../public/images/motif-veines.svg");
     -webkit-mask-size: var(--taille-motif);
     mask-size: var(--taille-motif);
     -webkit-mask-repeat: repeat;

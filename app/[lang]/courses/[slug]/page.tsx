@@ -20,8 +20,8 @@ import { getToday } from "@/lib/today";
 
 type Params = Promise<{ slug: string }>;
 
-// La page dépend de l'adresse (slug) : on autorise Next à attendre (voir le guide « instant navigation »)
-export const instant = false;
+// Site statique : une page par course, générée à la construction. Pas d'autre adresse possible.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return courses.map((c) => ({ slug: c.slug }));
