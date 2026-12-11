@@ -67,12 +67,18 @@ export const DEFAULT_IMAGE = "/images/courses/placeholder.jpg";
  * Dans le fichier, la position est en `latitude` / `longitude` (plus simple à remplir),
  * et `notes` est un pense-bête interne jamais affiché sur le site.
  */
-type CourseEntry = Omit<Course, "coords"> & { latitude: number; longitude: number; notes?: string };
+type CourseEntry = Omit<Course, "coords" | "distances"> & {
+  latitude: number;
+  longitude: number;
+  /** La page admin retire la liste quand elle est vide : on remet une liste vide. */
+  distances?: number[];
+  notes?: string;
+};
 
 export const courses: Course[] = cleanContent(coursesData as CourseEntry[]).map(
   ({ latitude, longitude, ...course }) => {
     delete course.notes;
-    return { ...course, coords: [latitude, longitude] };
+    return { ...course, distances: course.distances ?? [], coords: [latitude, longitude] };
   },
 );
 
